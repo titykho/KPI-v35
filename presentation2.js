@@ -1,6 +1,7 @@
 
 
   let brand, items,category = []; // GLOBAL ITEM NAME
+  let Add = false;
   const MySrp = 0.60;
   let rPRICE = 0;
   let promomsg ='';
@@ -320,8 +321,8 @@ const myimage = document.querySelector(".image");
                         row.addEventListener("click", function() {  
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
-
                                       const description = capitalizeWords(data1.desrip);
+                                      Addorder(Add);
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
@@ -363,6 +364,16 @@ function con_price(nPrice){
     }          
 // ************************888   brand ******************************8
 
+// Addorder(Add);
+
+function Addorder(boolean){
+    if(boolean)
+       document.getElementById('myplus').style.display="block";
+    else
+      document.getElementById('myplus').style.display="none";
+}
+
+
 function ViewBrand2(data1,LookItem) {
 const myimage = document.querySelector(".image");
 //   const output = document.querySelector("box1");
@@ -386,6 +397,7 @@ const myimage = document.querySelector(".image");
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));
                                       const description = capitalizeWords(data1.desrip);
+                                          Addorder(Add);
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
@@ -419,12 +431,12 @@ function closeCustomAlert() {
 
 
 function toggleBrand(){
-const btn2= document.querySelector(".ListBrand")
+    const btn2= document.querySelector(".ListBrand")
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
     document.querySelector(".ListCategory").style.display = "none";
     document.querySelector(".ListMonth").style.display = "none";
     document.getElementById("ListMonthArrival").style.display="none";
-  const listContainer = document.getElementById("mybList");
+    const listContainer = document.getElementById("mybList");
 //   document.querySelector(".listCategory").style.display = "block";
   listContainer.innerHTML = "";
   brand.forEach(brand => {
@@ -465,6 +477,7 @@ const myimage = document.querySelector(".image");
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
+                                      Addorder(Add);
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
@@ -534,7 +547,10 @@ function toggleArrival(){
     }
     const btn2= document.querySelector(".ListMonth")
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
-    // document.getElementById("ListMonthArrival").style.display="none";
+
+    // document.getElementById("ListMonthArrival").style.display = "none";
+    // btn3.style.display = btn3.style.display === "none" ? "block" : "none";
+
     document.querySelector(".ListCategory").style.display = "none";
     document.querySelector(".ListBrand").style.display = "none";
     const listContainer = document.getElementById("myMList");
@@ -545,7 +561,6 @@ function toggleArrival(){
         li.style.cursor = 'pointer'; // Make it look clickable
         li.addEventListener('click', function() {
                 let xbuwan = buwanan;
-
                 const listArrival = document.getElementById("myArrival");                   
                 listArrival.innerHTML = "";
                 let chooseMonth = xbuwan.split(' ')[1];
@@ -555,8 +570,6 @@ function toggleArrival(){
                        ( chooseMonth === new Date(xp.date).toLocaleDateString("en-US", { month: "long" }).toUpperCase() && (chooseYear === new Date(xp.date).getFullYear().toString() ) )  
                             ? [xp.cntlcode] : [] )
                 console.log("choose to view" , mayArrival);
-                // document.querySelector(".ListMonth").style.display = "none";
-
                 if(mayArrival.length === 0){
                         alert("No Records Found...");
                 } else { 
@@ -573,19 +586,18 @@ function toggleArrival(){
                                         const existingItem = ArrivalItems.find((u) => u.cntlcode === valuecode);
                                         tempmem[0] = {...existingItem};  // Copy the existing item
                                          console.log("detail : " ,tempmem[0]) 
-                                         document.querySelector(".ListMonth").style.display = "none";
+                                        //  document.querySelector(".ListMonth").style.display = "none";
                                          document.getElementById("ListMonthArrival").style.display="none";
                                          ViewItem2(tempmem[0].data,'');
                                 });
                                 listArrival.appendChild(li2);                 
                         }); 
                     }  
-                // document.querySelector('.image').innerHTML= value;
-                // ViewBrand2(items,value)
             });
         listContainer.appendChild(li);
         });
-    // document.querySelector(".ListMonth").style.display = "none";    
-    // console.log(ndate, " month ",ndate.getMonth(), " ",ndate.toLocaleString('en-us',{month :'long'}))
 }
 
+function AddOrder(){
+    alert("Add")
+}

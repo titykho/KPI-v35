@@ -50,25 +50,33 @@
 
                 <div class="nav-choose">
 
+                    <!-- <div class = "nav-arri" >Customer
+                    </div>    -->
+
                     <div class = "nav-arri" onclick="toggleArrival()">
-                        <img src="./ARRIVAL.png" style ="width:35px; height:30px; border-radius:5px;">
-                        <div class="ListMonth" style="display: none;">
-                            <ul id="myMList" ></ul>
-                        </div>
-                    </div>    
+                        <img src="./ARRIVAL.png" style ="width:25px; height:25px; border-radius:5px;background-color: transparent;">
+                            <div class="ListMonth" style="display: none;">
+                                <ul id="myMList" ></ul>
+                            </div>
+                        
+                    </div>   
+                    
                     <div id="ListMonthArrival" style="display: none;">
                         <ul id="myArrival"></ul>
-                    </div>                                    
+                    </div>  
+
+                        
+                                  
 
                     <div class = "nav-brand" onclick="toggleBrand()">
-                        <img src="./BRAND.png" style ="width:35px; height:35px; border-radius:10px;">
+                        <img src="./BRAND.png" style ="width:25px; height:25px; border-radius:10px; background-color: transparent;">
                         <div class="ListBrand" style="display: none;">
                             <ul id="mybList" ></ul>
                         </div>
                     </div>
 
                     <div class = "nav-category" onclick="toggleCategory()">
-                        <img src="./category.png" style ="width:35px; height:30px; border-radius:10px;">
+                        <img src="./category.png" style ="width:25px; height:20px; border-radius:10px;">
                             <div class="ListCategory" style="display: none;"> 
                                 <ul id="mycList"></ul>
                             </div>
@@ -84,7 +92,9 @@
                     <div class="alert-box">   
                         <div class="photoView">
                             <img id="photoimg">
+                           <div id ="myplus" onclick="AddOrder()" style="display: none;"> <h5 style="border-radius: 50%;">+</h5> </div>   
                         </div>
+                      
                         <div class="detailItems">
                             <p id="p0"></p> 
                             <p id="p1"></p>
