@@ -131,6 +131,7 @@
                           getJSONcategory();
                           getJSONbrand();
                           getJSONitems();
+                          getarrival();
                           return true
                     } else {
                         if (myfile.some(user => user.userEmail === xGetEmail && user.permission === false)) {
@@ -211,6 +212,19 @@
 // getJSONbrand();
 // getJSONitems();
 
+let ArrivalItems=[];
+function getarrival(){
+    //arrival items ITEM
+ const dropboxUrl ="https://dl.dropboxusercontent.com/scl/fi/dbh93amngade7h16dzaen/Recorditems.json?rlkey=8qxmwc25ltym06l9rezrjcf80&st=j5a3ekei&dl=0"
+    fetch(dropboxUrl)
+      .then(response => response.json())
+      .then(jsonData => {
+        let jsonData1=JSON.parse(JSON.stringify(jsonData));
+        ArrivalItems = [...jsonData1];
+        // console.log("list arrival  ",ArrivalItems)
+      })
+      .catch(error => console.error("Error fetching JSON:", error));
+}
 
 function getPromotxt(){
     //ORIGINAL ITEM
@@ -220,9 +234,8 @@ function getPromotxt(){
       .then(jsonData => {
         let jsonData1=JSON.parse(JSON.stringify(jsonData));
         promomsg = jsonData1.promo;
-        
         document.querySelector('.base-txt').innerText= promomsg;
-        console.log("json string ",promomsg,jsonData1)    // console.log("JSON Data:", jsonData);
+        // console.log("json string ",promomsg,jsonData1)    // console.log("JSON Data:", jsonData);
       })
       .catch(error => console.error("Error fetching JSON:", error));
 }
@@ -294,18 +307,19 @@ const myimage = document.querySelector(".image");
         data1.forEach((data1, index) => {             
                if(data1.partno.toUpperCase().includes(LookItem) || data1.desrip.toUpperCase().includes(LookItem)){
                         const row = document.createElement("div");
-                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)/5)*5);                     
+                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)));                     
                         row.className='boxes'
                         row.dataset.index = index; 
                         // row.dataset.index = index;  
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
+                        row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
                         row.innerHTML = `<img src=${data1.photo}>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {  
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
-                                      let xprice =con_price(Math.round( (data1.price * rPRICE)/5)*5);                                   
+                                      let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
 
                                       const description = capitalizeWords(data1.desrip);
                                           document.getElementById('customAlert').style.display = 'block';
@@ -316,6 +330,8 @@ const myimage = document.querySelector(".image");
                                           document.getElementById('p3').innerText= `DESCRIPTION : ${description}`; 
                                           document.getElementById('p4').innerText= `CATEGORY : ${data1.category}`; 
                                           document.getElementById("p5").innerText =`AVAILABLE : ${data1.active ? "YES":"NO"}`;
+                                          document.getElementById("p51").innerText =`   STATUS : ${data1.deletion ? `${data1.active ? "SALE ITEM":"DISCONTINUE"}` :"REGULAR" }`;
+                                          document.getElementById("p51").style.color =`${data1.deletion ? "blue":"black"}`;  
                                           document.getElementById("p5").style.color =`${data1.active ? "black":"red"}`;  
                                           document.getElementById("p6").innerText = `PROMO :  ${data1.promo}`;
                                           if(data1.promo.length === 0) 
@@ -356,18 +372,19 @@ const myimage = document.querySelector(".image");
         data1.forEach((data1, index) => {             
                if(data1.brand.includes(LookItem)){
                         const row = document.createElement("div");
-                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)/5)*5);
+                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)));
 
                         row.className='boxes'
                         row.dataset.index = index; 
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
+                        row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
                         row.innerHTML = `<img src=${data1.photo}>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
-                                      let xprice =con_price(Math.round( (data1.price * rPRICE)/5)*5);
+                                      let xprice =con_price(Math.round( (data1.price * rPRICE)));
                                       const description = capitalizeWords(data1.desrip);
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
@@ -377,6 +394,9 @@ const myimage = document.querySelector(".image");
                                           document.getElementById('p3').innerText= `DESCRIPTION : ${description}`; 
                                           document.getElementById('p4').innerText= `CATEGORY : ${data1.category}`; 
                                           document.getElementById("p5").innerText =`AVAILABLE : ${data1.active ? "YES":"NO"}`; 
+                                          document.getElementById("p51").innerText =`   STATUS : ${data1.deletion ? `${data1.active ? "SALE ITEM":"DISCONTINUE"}` :"REGULAR" }`;
+                                          document.getElementById("p51").style.color =`${data1.deletion ? "blue":"black"}`;  
+                                                                                   
                                           document.getElementById("p5").style.color =`${data1.active ? "black":"red"}`;
                                           document.getElementById("p6").innerText = `PROMO :  ${data1.promo}`;
                                             if(data1.promo.length === 0) 
@@ -401,7 +421,11 @@ function closeCustomAlert() {
 function toggleBrand(){
 const btn2= document.querySelector(".ListBrand")
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
+    document.querySelector(".ListCategory").style.display = "none";
+    document.querySelector(".ListMonth").style.display = "none";
+    document.getElementById("ListMonthArrival").style.display="none";
   const listContainer = document.getElementById("mybList");
+//   document.querySelector(".listCategory").style.display = "block";
   listContainer.innerHTML = "";
   brand.forEach(brand => {
         const li = document.createElement("li");
@@ -409,7 +433,7 @@ const btn2= document.querySelector(".ListBrand")
         li.style.cursor = 'pointer'; // Make it look clickable
         li.addEventListener('click', function() {
                 const value = this.textContent; 
-                document.querySelector('.image').innerHTML= value;
+                // document.querySelector('.image').innerHTML= value;
                 ViewBrand2(items,value)
             });
     listContainer.appendChild(li);
@@ -429,16 +453,17 @@ const myimage = document.querySelector(".image");
                if(data1.category.includes(LookItem)){
                         const row = document.createElement("div");
                         row.className='boxes'
-                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)/5)*5);                    
+                        const formatted = retailPrice(Math.round( (data1.price * rPRICE)));                    
                         row.dataset.index = index;
                         row.style.borderColor=`${data1.active ? "black":"red"}`; 
+                        row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
                         row.innerHTML = `<img src=${data1.photo}>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
-                                      let xprice =con_price(Math.round( (data1.price * rPRICE)/5)*5);                                   
+                                      let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
@@ -448,6 +473,9 @@ const myimage = document.querySelector(".image");
                                           document.getElementById('p3').innerText= `DESCRIPTION : ${description}`; 
                                           document.getElementById('p4').innerText= `CATEGORY : ${data1.category}`; 
                                           document.getElementById("p5").innerText =`AVAILABLE : ${data1.active ? "YES":"NO"}`;   
+                                          document.getElementById("p51").innerText =`   STATUS : ${data1.deletion ? `${data1.active ? "SALE ITEM":"DISCONTINUE"}` :"REGULAR" }`;
+                                          document.getElementById("p51").style.color =`${data1.deletion ? "blue":"black"}`;  
+                                           
                                           document.getElementById("p5").style.color =`${data1.active ? "black":"red"}`;   
                                           document.getElementById("p6").innerText = `PROMO :  ${data1.promo}`;    
                                           if(data1.promo.length === 0) 
@@ -465,14 +493,17 @@ const myimage = document.querySelector(".image");
 
 function toggleCategory(){
 let myvalue='';
+// document.querySelector(".listBrand").style.display = "none";
 const btn2= document.querySelector(".ListCategory")
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
-
+  document.querySelector(".ListBrand").style.display = "none";
+  document.querySelector(".ListMonth").style.display = "none";
+  document.getElementById("ListMonthArrival").style.display="none";
   const listContainer = document.getElementById("mycList");
   listContainer.innerHTML = "";
-  category.forEach(category => {
+  category.forEach(categoryq => {
         const li = document.createElement("li");
-        li.textContent = category;   
+        li.textContent = categoryq;   
         li.style.cursor = 'pointer'; // Make it look clickable
         li.addEventListener('click', function() {
                 const value = this.textContent; 
@@ -491,3 +522,70 @@ function capitalizeWords(str) {
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
 }
+
+function toggleArrival(){
+    const buwan=["JANUARY","FEBRUARY","MARCH","APRIL","MAY","JUNE","JULY","AUGUST","SEPTEMBER","OCTOBER","NOVEMBER","DECEMBER"]
+    let arivalMonth=[];
+    const ndate= new Date();
+    const ayear = ndate.getFullYear();
+    for(let i=0; i <=ndate.getMonth();++i){
+        arivalMonth[i]= ayear+ " "+ buwan[i];
+        // console.log(arivalMonth[i]);
+    }
+    const btn2= document.querySelector(".ListMonth")
+    btn2.style.display = btn2.style.display === "none" ? "block" : "none";
+    // document.getElementById("ListMonthArrival").style.display="none";
+    document.querySelector(".ListCategory").style.display = "none";
+    document.querySelector(".ListBrand").style.display = "none";
+    const listContainer = document.getElementById("myMList");
+    listContainer.innerHTML = "";
+    arivalMonth.forEach(buwanan => {
+        const li = document.createElement("li");
+        li.textContent = buwanan;
+        li.style.cursor = 'pointer'; // Make it look clickable
+        li.addEventListener('click', function() {
+                let xbuwan = buwanan;
+
+                const listArrival = document.getElementById("myArrival");                   
+                listArrival.innerHTML = "";
+                let chooseMonth = xbuwan.split(' ')[1];
+                let chooseYear = xbuwan.split(' ')[0] ;     
+
+                const mayArrival = ArrivalItems.flatMap(xp => 
+                       ( chooseMonth === new Date(xp.date).toLocaleDateString("en-US", { month: "long" }).toUpperCase() && (chooseYear === new Date(xp.date).getFullYear().toString() ) )  
+                            ? [xp.cntlcode] : [] )
+                console.log("choose to view" , mayArrival);
+                // document.querySelector(".ListMonth").style.display = "none";
+
+                if(mayArrival.length === 0){
+                        alert("No Records Found...");
+                } else { 
+                    document.getElementById("ListMonthArrival").style.display="block";
+                    console.log("arrival list ",mayArrival)
+                    mayArrival.forEach(pa =>  {       //  recordd master data arrival
+                                const li2 = document.createElement("li");
+                                li2.textContent = pa;
+                                li2.style.cursor = 'pointer'; 
+                                li2.addEventListener('click', () => {
+                                        const valuecode = pa;
+                                        tempmem=[{}];
+                                        tempmem[0].data = [{}];                                        
+                                        const existingItem = ArrivalItems.find((u) => u.cntlcode === valuecode);
+                                        tempmem[0] = {...existingItem};  // Copy the existing item
+                                         console.log("detail : " ,tempmem[0]) 
+                                         document.querySelector(".ListMonth").style.display = "none";
+                                         document.getElementById("ListMonthArrival").style.display="none";
+                                         ViewItem2(tempmem[0].data,'');
+                                });
+                                listArrival.appendChild(li2);                 
+                        }); 
+                    }  
+                // document.querySelector('.image').innerHTML= value;
+                // ViewBrand2(items,value)
+            });
+        listContainer.appendChild(li);
+        });
+    // document.querySelector(".ListMonth").style.display = "none";    
+    // console.log(ndate, " month ",ndate.getMonth(), " ",ndate.toLocaleString('en-us',{month :'long'}))
+}
+

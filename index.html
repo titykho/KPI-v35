@@ -50,30 +50,34 @@
 
                 <div class="nav-choose">
 
-                    <div class = "nav-brand" onclick="toggleBrand()">Brand
+                    <div class = "nav-arri" onclick="toggleArrival()">
+                        <img src="./ARRIVAL.png" style ="width:35px; height:30px; border-radius:5px;">
+                        <div class="ListMonth" style="display: none;">
+                            <ul id="myMList" ></ul>
+                        </div>
+                    </div>    
+                    <div id="ListMonthArrival" style="display: none;">
+                        <ul id="myArrival"></ul>
+                    </div>                                    
+
+                    <div class = "nav-brand" onclick="toggleBrand()">
+                        <img src="./BRAND.png" style ="width:35px; height:35px; border-radius:10px;">
                         <div class="ListBrand" style="display: none;">
                             <ul id="mybList" ></ul>
                         </div>
                     </div>
 
-                    <div class = "nav-category" onclick="toggleCategory()">Category
+                    <div class = "nav-category" onclick="toggleCategory()">
+                        <img src="./category.png" style ="width:35px; height:30px; border-radius:10px;">
                             <div class="ListCategory" style="display: none;"> 
                                 <ul id="mycList"></ul>
                             </div>
                     </div>  
-                    <!-- <div id ="pop-up">
-                     
-                        <ul class="P1" onclick="clickhead()" >&#9776
-                            <li>Brand</li>
-                            <li>Category</li>
-                            <li>Arrival</li>
-                        </ul>
-                    </div> 
-                     -->
+
                 </div>
             </div>
     
-        <div class="image">Product Version 3.0
+        <div class="image">Product Version 3.5
             </div>
                 <div id="customAlert" class="overlay">
 
@@ -87,7 +91,8 @@
                             <p id="p2"></p>
                             <p id="p3"></p>
                             <p id="p4"></p>
-                            <p id="p5"></p>
+                            <p id="p5" style="display: inline;"></p>
+                            <p id="p51" style="display: inline;"></p>
                             <p id="p6"></p>
                         </div>   
                         <div class="center-Btn">

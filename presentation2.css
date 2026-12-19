@@ -95,35 +95,37 @@
     /* border: 1px solid black; */
     height: 5dvh;
     /* font-size: 25px; */
-    background-color: rgb(219, 251, 9);
+    background-color:rgb(219, 251, 9);
   
 }
-.nav-brand{
+.nav-brand, nav-arri{
      display:flex;
      font-size: 3cqw ;
      cursor: pointer;
      background-color: red;
-     width: 20dvw;
-     /* width:fit-content; */
+     /* width: 20dvw; */
      height: 5dvh;
      align-items: center;
      justify-content: center;
      border-radius: 5px;
      background-color:var(--nav-backgrd);
 }
-.nav-brand:hover{
-    background-color:black;
+.nav-brand:hover, .nav-arri:hover{
+    /* background-color:black; */
+    background-color:rgb(219, 251, 9);
     color: white;
     border-radius: 4px;
     font-weight: 600;
+    /* scale: 1.1; */
+    border: 4px solid black;
 }
+
 .nav-category{
      display:flex;
      font-size: 3cqw;
      cursor: pointer;
      background-color: red;
-     width: 20dvw;
-     /* width:fit-content; */
+     /* width: 20dvw; */
      height: 5dvh;
      align-items: center;
      justify-content: center;
@@ -135,41 +137,75 @@
     color: white;
     border-radius: 5px;
     font-weight: 600;
+    /* scale: 1.1; */
+     border: 4px solid black;
+}
+
+#ListMonthArrival{
+    position:absolute;
+    top: 6.5dvh;
+    width:max-contents;
+    /* right: auto; */
+    height: fit-content;
+    margin-bottom:10px ;
+    max-height: 60dvh ;
+    color: rgb(3, 3, 3);
+    font-size: .8rem;
+    background: linear-gradient(45deg, #ffc800, #a6f82c);
+    border: 1px solid rgb(9, 9, 0);
+    padding: 2px 5px;
+    overflow-y: auto;
+    border-radius: 5px;
+    box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
+    padding: 10px;
+    z-index: 1000;
 }
 
 .ListBrand{
     position:absolute;
-    top:80%;
-    left: 55%;
-    width: fit-content;
+    /* top:90%; */
+    top: 6.5dvh;
+    /* left: 55%; */
+    width: max-content;
     height: fit-content;
     max-height: 60dvh ;
     color: rgb(31, 28, 28);
     font-size: 15px;
     background: rgb(219, 218, 216);
     border: 1px solid rgb(9, 9, 0);
-    right:25px;
+    /* right:25px; */
     padding: 10px 3px;
-    overflow: auto;
+    overflow-y: auto;
 }
-
+/* .ListBrand li, .ListCategory li, .ListMonth li{
+    padding: 2px 0px;
+} */
 .ListBrand li:hover{
     background: rgb(39, 39, 38);
-    color: rgb(255, 255, 255);   
+    color: rgb(255, 255, 255); 
+    /* padding: 10px 0px; */
 }
+#myArrival li{
+   list-style-type: none;
+   padding: 5px 2px;
+    font-size:clamp(5px, .5vw + 1em, 3rem);
+    right: auto;
+}
+
+/* .ListBrand li:hover::after{display: none;} */
 
 .ListCategory{
     position: absolute;
-    top:70%;
-    width: fit-content;
+    top: 6.5dvh;
+    right: 0;
+    width: max-content;
     height: fit-content;
     max-height: 60dvh ;
     color: rgb(31, 28, 28);
     font-size: 15px;
     background: rgb(219, 218, 216);
     border: 1px solid rgb(9, 9, 0);
-    right:0px;
-    padding: 10px 3px;
+    padding: 5px 3px;
     overflow-y: auto;
 }
 
@@ -177,18 +213,41 @@
     background: rgb(39, 39, 38);
     color: rgb(255, 255, 255);   
 }
+.ListMonth {
+    position: absolute;
+    top:90%;
+    width:max-content;
+    height: fit-content;
+    max-height: 60dvh ;
+    color: rgb(3, 3, 3);
+    font-size: 15px;
+    background: rgb(219, 218, 216);
+    border: 1px solid rgb(9, 9, 0);
+    /* right:0px; */
+    padding: 10px 5px;
+    overflow-y: auto;
+}
+.ListMonth li:hover{
+    background: rgb(39, 39, 38);
+    color: rgb(255, 255, 255); 
+}
 
+li{
+    background-color: yellowgreen;
+}
 .image{
     margin-top:5px;
     box-sizing: border-box;
     display: flex;
+     /* display: inline-flex;  */
     flex-wrap:wrap;
+    /* flex: 0 0 auto; */
     width: 100%; 
     height: 100dvh;
     justify-content:space-evenly;
     gap: 6px;
     align-items:stretch;
-    flex-direction: row;
+    /* flex-direction: row; */
     
 }
 .boxes{   
@@ -196,11 +255,21 @@
     width: 8.8rem ;
     /* height: 170px; */
     height:fit-content;
+    /* flex: 1 1 auto; */
+    /* flex: 0  auto; */
     overflow-wrap: normal;
     border: 2px solid  black;
     padding: 4px 2px;
     background-color: rgb(216, 217, 218);
+            /* position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center; */
 }
+
+
+
 
 .boxes img{
     /* width: 148px; */
@@ -263,6 +332,7 @@
      width: 100%;   
     /* background-color: rgb(197, 17, 17); */
     border-radius: 5px;
+    background: #dcdcd2; 
 }
 .alert-box {
     font-size: 8px;
@@ -302,22 +372,31 @@
     font-size: 2.5dvw;
     font-weight: 500 ;
 }
-#p4,#p5,#p6{
+#p4,#p6{
     font-size: 2.6dvw;
     font-weight: 500 ;
+}
+
+#p5, #p51{
+    font-size: 2.8dvw;
+    font-weight: 400 ;
+    /* height: 6dvh;  */
+    /* background-color: rgb(165, 162, 162); */
 }
 .center-Btn{
     display: flex;
     justify-content: center;
-     background-color: rgb(165, 162, 162);
+    padding: 4px;
+    background-color: rgb(165, 162, 162);
 }
 .close-btn {
-    margin-top: 3px;
-    padding: 5px 5px;
+    /* margin-top: 3px; */
+    padding: 5px 10px;
     cursor: pointer;
     color: white;
     border: none;
-    background-color: rgb(42, 37, 42);
+    border-radius: 10px;
+    background-color: rgb(16, 15, 16);
 }   
 .close-btn:hover {
     font-weight: 400;
@@ -420,7 +499,7 @@
            font-size: clamp(13px, 2dvw, 2rem);
             display: inline-block;
             background-color: black;
-            animation: scroll-left 8s linear infinite;
+            animation: scroll-left 10s linear infinite;
         }
       
     @keyframes scroll-left {
