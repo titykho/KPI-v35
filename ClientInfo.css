@@ -40,6 +40,7 @@
     display:flex;
     justify-content:space-between;
     align-items: center;
+    font-size: clamp(8px, 10px + 1vw, 1.5rem);
 }
 
 .CustomerTable1-2{
@@ -55,6 +56,8 @@
     margin: 5px 20px; 
     cursor: pointer; 
     background-color: aliceblue;
+    font-size: 8px;
+    /* font-size: clamp(8px, 10px + 1vw, 1.5rem); */
     /* border-radius: 10px; */
     /* border: 1px solid #050505; */
 }
