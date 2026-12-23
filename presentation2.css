@@ -13,6 +13,9 @@
     box-sizing: border-box;
     background: var(--mainbackgrd);
 }
+body{
+    box-sizing: border-box;
+}
 
 .p-box-m{
     position: absolute;
@@ -98,9 +101,9 @@
     background-color:rgb(219, 251, 9);
   
 }
-.nav-brand, nav-arri{
+.nav-brand, .nav-arri, .transaction, .nav-category{
      display:flex;
-     font-size: 3cqw ;
+     /* font-size: 3cqw ; */
      cursor: pointer;
      background-color: red;
      /* width: 20dvw; */
@@ -110,37 +113,31 @@
      border-radius: 5px;
      background-color:var(--nav-backgrd);
 }
-.nav-brand:hover, .nav-arri:hover{
-    /* background-color:black; */
+.nav-brand:hover, .nav-arri:hover, .transaction:hover, .nav-category:hover{
     background-color:rgb(219, 251, 9);
     color: white;
     border-radius: 4px;
     font-weight: 600;
-    /* scale: 1.1; */
     border: 4px solid black;
 }
 
-.nav-category{
-     display:flex;
-     font-size: 3cqw;
-     cursor: pointer;
-     background-color: red;
-     /* width: 20dvw; */
-     height: 5dvh;
-     align-items: center;
-     justify-content: center;
-     border-radius: 5px;
-     background-color:var(--nav-backgrd); 
-}
-.nav-category:hover{
-    background-color:black;
-    color: white;
+ #trans-list2{
+    position:absolute;
+    top: 6.5dvh; 
+    right: 30%;
+    width:max-contents;
+    height: fit-content;
+    margin-bottom:10px ;
+    max-height: 60dvh ;
+    color: rgb(3, 3, 3);
+    font-size: .8rem;
+    background: linear-gradient(45deg, #ffc800, #a6f82c);
+    border: 2px double rgb(9, 9, 0);
+    overflow-y: auto;
     border-radius: 5px;
-    font-weight: 600;
-    /* scale: 1.1; */
-     border: 4px solid black;
-}
-
+    box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
+    z-index: 1000;
+ }
 #ListMonthArrival{
     position:absolute;
     top: 6.5dvh; 
@@ -176,15 +173,13 @@
     /* padding: 10px 3px; */
     overflow-y: auto;
 }
-/* .ListBrand li, .ListCategory li, .ListMonth li{
-    padding: 2px 0px;
-} */
-.ListBrand li:hover, #myArrival li:hover{
+
+.ListBrand li:hover, #myArrival li:hover, #trans-list2 li:hover{
     background: rgb(39, 39, 38);
     color: rgb(255, 255, 255); 
     /* padding: 10px 0px; */
 }
-#myArrival li, .ListMonth li, .ListCategory li, .ListBrand li{
+#myArrival li, .ListMonth li, .ListCategory li, .ListBrand li, #trans-list2 li{
    list-style-type: none;
    padding: 5px 5px;
     font-size:clamp(5px, .5vw + 1em, 3rem);
@@ -259,6 +254,7 @@ li{
     gap: 6px;
     align-items:stretch;
     /* flex-direction: row; */
+    /* overflow-y: auto; */
     
 }
 .boxes{   
@@ -307,12 +303,12 @@ li{
 
 /* ************ detal item display */
 
-.overlay {
+.overlay, #QtyAdd, .Client0 {
     display: none;
     position: fixed;
     top: 0; left: 0; width: 100dvw; height: 100dvh;
     background-color: rgba(213, 214, 212, 0.532);
-    z-index: 1000;
+    z-index: 900;
 }
         /* Custom styled alert box */
 
@@ -338,20 +334,18 @@ li{
     scale: 1;
 }
 .detailItems{
-
-    /* height: 70%; */
      width: 100%;   
     /* background-color: rgb(197, 17, 17); */
     border-radius: 5px;
     background: #dcdcd2; 
 }
-.alert-box {
+.alert-box, .Client01 {
     font-size: 8px;
     position: absolute;
     top: 50dvh; left: 50dvw;
     transform: translate(-50%, -50%);
             /* transform: translate(-50%, -55%);  */
-    background: #dcdcd2; 
+    /* background: #dcdcd2;  */
     color: rgb(0, 0, 0);
     padding: 3px;
     border-radius: 8px;
@@ -359,7 +353,7 @@ li{
              width: 90%;
              height: 90dvh;
              max-height: max-content;
-    background-color: rgb(204, 201, 201); 
+    background: rgb(204, 201, 201); 
     overflow: auto;
     border: 3px solid rgba(129, 190, 234, 0.865);
     box-shadow: 10px 10px 15px 2px ;
@@ -444,8 +438,8 @@ li{
             background-color: white;
         }
 
-        .pbuton {
-/*             
+        .pbuton, .Addbuton {
+/*   
             justify-content: center; */
             font-size: 3dvw;
             border-radius: 10px;
@@ -493,7 +487,7 @@ li{
     animation: scroll-left 10s linear infinite;
 } */
 
-       #base{
+       #base {
             bottom: 0;
             position: absolute;
             width: 100dvw;
@@ -537,5 +531,97 @@ li{
         font-size: clamp(.1em, 1rem + 3vw, 5rem);
         border-radius: 50%;
         background-color: blue; 
-    
     }
+    #Customer1{
+        position: absolute;
+        background-color: rgb(33, 9, 251);    
+
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+  /* background-color: coral; */
+    }
+    #Customer{
+            bottom: 0;
+            position: absolute;
+            width: 100dvw;
+            height: 7dvh;
+            white-space: nowrap;
+            color: white;
+            font-family: sans-serif; 
+            border-radius: 2px;
+            background-color: rgb(33, 9, 251);
+    }
+.QtyDetail{
+    width: 100%;   
+    background: #dcdcd2; 
+    padding: 5px; gap: 0;
+    display: flex;
+    justify-content: space-evenly;
+}
+#QtyAdd {
+    position: fixed;
+    top: 0%; left: 0; 
+    width:100%;
+    height: 100%;
+    background-color: rgba(212, 247, 177, 0.532);
+    z-index: 901;
+    /* max-height: max-content; */
+}
+#QtyAdd2{
+    font-size: clamp(10px, 10px + 1vw, 2rem);
+    position: absolute;
+    top: 45%; left: 50%;
+    transform: translate(-50%, -50%);
+    background : linear-gradient(90deg, #fef60b, #234df1);
+    color: rgb(0, 0, 0);
+    border: 1px solid black;
+    padding: 5px 5px;
+    width: 95%;
+    height: 100%;
+    max-height: max-content;
+}
+#QtyAdd3{
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    /* align-items: center;  */
+    /* max-height: max-content; */
+}
+
+.xbtn1, .xx1{
+    background: transparent;
+    padding: 2px 0px;
+    align-items: center;
+    display: flex;
+    flex-direction: row;  
+    background: transparent; 
+}
+.xbtn{
+        display: flex;
+        justify-content:space-evenly;
+        flex-direction: row;
+        background:linear-gradient(90deg, #0562f6, #f81f1f);
+        align-items: center;
+        /* width: auto; */
+}
+.LabelQty{
+    /* font-size: 1rem; */
+    font-size : clamp(8px, 10px + 1dvw, 2rem);
+    background: #dcdcd2; padding: 0px 5px;
+    /* border: 1px solid rgb(6, 6, 6); */
+}
+.Addbuton {
+    font-size: clamp(8px, 1rem , 2rem);
+    width: max-content;
+    background-color: #050505;
+    color: white;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;        
+    }
+.Addbuton:hover{
+    background-color: rgb(255, 255, 255);
+    color: rgb(3, 3, 3);
+}        

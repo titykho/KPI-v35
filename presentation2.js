@@ -1,7 +1,7 @@
 
 
   let brand, items,category = []; // GLOBAL ITEM NAME
-  let Add = false;
+  let Add = true;
   const MySrp = 0.60;
   let rPRICE = 0;
   let promomsg ='';
@@ -40,15 +40,11 @@
                 GetEmail = parseData.userEmail;
                 document.querySelector('.permision').style.display = 'none';
                 ///// localstore true else not functioning
-
-
                 loadDataPermit(GetEmail, myData);
-
             } catch (error) {
                 alert("error dito")
                 console.log("key exit ", error);
             }
-
         } else {
             let clearPermit = [];
             addPermission();
@@ -128,7 +124,7 @@
                           myfile2 = myfile.find(key => key.userEmail === xGetEmail && key.permission === true)
                           rPRICE = myfile2.pricefor;  /// price for adding cost  
 
-                         document.querySelector('.image').innerHTML= "You are Now Authorized to View..";
+                         document.querySelector('.image').innerHTML= "You are Now Authorized to View.. Ver 4.0";
                           getJSONcategory();
                           getJSONbrand();
                           getJSONitems();
@@ -291,11 +287,16 @@ fetch(dropboxUrl)
 
 // **************************  items search ***********************88
 
-function saveclick(){
-    let myx='';
-    myx = document.getElementById("mysearch").value.toUpperCase(); 
-    ViewItem2(items,myx);
-}
+// function saveclick(){
+//     let myx='';
+//     myx = document.getElementById("mysearch").value.toUpperCase(); 
+//     ViewItem2(items,myx);
+// }
+
+  const inputFieldx = document.getElementById("mysearch");
+  inputFieldx.addEventListener("input", (event) => {
+      ViewItem2(items,event.target.value)
+  });
 
 
 function ViewItem2(data1,LookItem) {
@@ -322,9 +323,11 @@ const myimage = document.querySelector(".image");
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
-                                      Addorder(Add);
+                                      AddDisplay(Add);
+                                          document.getElementById('GetPrice').value =  data1.price;
+                                          GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},    SRP : ${nsrp}`;
@@ -366,11 +369,16 @@ function con_price(nPrice){
 
 // Addorder(Add);
 
-function Addorder(boolean){
-    if(boolean)
+function AddDisplay(boolean){
+    if(boolean){
        document.getElementById('myplus').style.display="block";
-    else
+        document.getElementById("Customer").style.display="block"; }
+    else {
       document.getElementById('myplus').style.display="none";
+      document.getElementById("Customer").style.display="none";}
+
+    // document.getElementById('QtyAdd').style.display="block";
+
 }
 
 
@@ -397,9 +405,11 @@ const myimage = document.querySelector(".image");
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));
                                       const description = capitalizeWords(data1.desrip);
-                                          Addorder(Add);
+                                          AddDisplay(Add);
+                                          document.getElementById('GetPrice').value =  data1.price;
+                                          GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},   SRP : ${nsrp}`; 
@@ -427,6 +437,7 @@ const myimage = document.querySelector(".image");
 
 function closeCustomAlert() {
         document.getElementById('customAlert').style.display = 'none';
+         document.getElementById("QtyAdd").style.display="none";
 }
 
 
@@ -435,6 +446,7 @@ function toggleBrand(){
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
     document.querySelector(".ListCategory").style.display = "none";
     document.querySelector(".ListMonth").style.display = "none";
+    document.getElementById("trans-list1").style.display = "none";
     document.getElementById("ListMonthArrival").style.display="none";
     const listContainer = document.getElementById("mybList");
 //   document.querySelector(".listCategory").style.display = "block";
@@ -477,9 +489,11 @@ const myimage = document.querySelector(".image");
                                       let  nsrp = con_price(Math.round((data1.price / MySrp)/5)*5); 
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
-                                      Addorder(Add);
+                                       AddDisplay(Add);
+                                          document.getElementById('GetPrice').value = data1.price;
+                                          GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1500';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},     SRP : ${nsrp}`;
@@ -511,6 +525,7 @@ const btn2= document.querySelector(".ListCategory")
     btn2.style.display = btn2.style.display === "none" ? "block" : "none";
   document.querySelector(".ListBrand").style.display = "none";
   document.querySelector(".ListMonth").style.display = "none";
+  document.getElementById("trans-list1").style.display = "none";
   document.getElementById("ListMonthArrival").style.display="none";
   const listContainer = document.getElementById("mycList");
   listContainer.innerHTML = "";
@@ -550,7 +565,7 @@ function toggleArrival(){
 
     // document.getElementById("ListMonthArrival").style.display = "none";
     // btn3.style.display = btn3.style.display === "none" ? "block" : "none";
-
+    document.getElementById("trans-list1").style.display = "none";
     document.querySelector(".ListCategory").style.display = "none";
     document.querySelector(".ListBrand").style.display = "none";
     const listContainer = document.getElementById("myMList");
@@ -569,12 +584,12 @@ function toggleArrival(){
                 const mayArrival = ArrivalItems.flatMap(xp => 
                        ( chooseMonth === new Date(xp.date).toLocaleDateString("en-US", { month: "long" }).toUpperCase() && (chooseYear === new Date(xp.date).getFullYear().toString() ) )  
                             ? [xp.cntlcode] : [] )
-                console.log("choose to view" , mayArrival);
+                // console.log("choose to view" , mayArrival);
                 if(mayArrival.length === 0){
                         alert("No Records Found...");
                 } else { 
                     document.getElementById("ListMonthArrival").style.display="block";
-                    console.log("arrival list ",mayArrival)
+                    // console.log("arrival list ",mayArrival)
                     mayArrival.forEach(pa =>  {       //  recordd master data arrival
                                 const li2 = document.createElement("li");
                                 li2.textContent = pa;
@@ -585,7 +600,7 @@ function toggleArrival(){
                                         tempmem[0].data = [{}];                                        
                                         const existingItem = ArrivalItems.find((u) => u.cntlcode === valuecode);
                                         tempmem[0] = {...existingItem};  // Copy the existing item
-                                         console.log("detail : " ,tempmem[0]) 
+                                        //  console.log("detail : " ,tempmem[0]) 
                                         //  document.querySelector(".ListMonth").style.display = "none";
                                          document.getElementById("ListMonthArrival").style.display="none";
                                          ViewItem2(tempmem[0].data,'');
@@ -598,6 +613,59 @@ function toggleArrival(){
         });
 }
 
-function AddOrder(){
-    alert("Add")
+    const PriceInput = document.getElementById('GetPrice');
+    const QtyInput = document.getElementById('GetQty');
+    const Disc1Input = document.getElementById('Getdisc1');
+    const Disc2Input = document.getElementById('Getdisc2');
+    const NetPriceinput = document.getElementById('GetNetPrice');
+    const NAmtInput = document.getElementById('GetAmt');
+
+
+function calculateTotal() {
+      // Use valueAsNumber (or Number()) so values aren't treated as text strings
+      const price = PriceInput.valueAsNumber || 0;
+      const Qty = QtyInput.valueAsNumber || 0;
+      const Disc1 = Disc1Input.valueAsNumber || 0;
+      const Disc2 = Disc2Input.valueAsNumber || 0;
+
+      const nprice1 = (price -(price * (Disc1/100)));
+      const nprice2  = (nprice1 - (nprice1 * (Disc2/100)));
+      const tamt = (nprice2 * Qty)  
+    //   console.log("price input ",PriceInput)
+    //   console.log("price  ", price , nprice2);
+
+      NetPriceinput.value = nprice2.toFixed(2);
+      NAmtInput.value = tamt.toFixed(2);
+    }
+
+    PriceInput.addEventListener('input', calculateTotal);
+    QtyInput.addEventListener('input', calculateTotal);
+    Disc1Input.addEventListener('input', calculateTotal);
+    Disc2Input.addEventListener('input', calculateTotal);
+
+function GetZeroValue(){
+    // document.getElementById('GetPrice').value = data1.price;
+    document.getElementById('GetQty').value = "0";
+    document.getElementById('Getdisc1').value = "0";
+    document.getElementById('Getdisc2').value = "0";
+    document.getElementById('GetNetPrice').value = "0";
+    document.getElementById('GetAmt').value = "0";
+
+}
+function AddOrder2(){
+    // alert("Add")
+    document.getElementById("QtyAdd").style.display="block";
+}
+function QtyBack(){
+    document.getElementById("QtyAdd").style.display="none";
+}
+
+function OpenTransac(){
+    const btn2= document.getElementById("trans-list1")
+    btn2.style.display = btn2.style.display === "none" ? "block" : "none";  
+    document.querySelector(".ListCategory").style.display = "none";
+    document.querySelector(".ListBrand").style.display = "none";
+    document.querySelector(".ListMonth").style.display = "none";
+    document.getElementById("ListMonthArrival").style.display="none";
+
 }

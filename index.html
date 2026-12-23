@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KPI-V4.0</title>
     <link rel="stylesheet" href="./presentation2.css">
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <script src="https://cdn.jsdelivr.net/npm/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script>
+    <link rel="stylesheet" href="./ClientInfo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- <script src="https://cdn.jsdelivr.net/npm/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script> -->
 
 </head>
 <body>
-
+<div>
     <div class="permision">
         <h1 style="text-align: center; margin :0px; background-color: white;"> Security
             Registration
@@ -36,47 +37,54 @@
             <button class="pbuton" type="submit">Submit</button>
         </form>
     </div>
+   
 
     <div class ="p-box-m">
             <div class="navbar-1">
                 <div class="nav-input">
-                    <input type="text" class="nav-input2" id="mysearch" placeholder="Search Item No">     
-                    <button class = "btnx" onclick="saveclick()">
+                    <input type="text" class="nav-input2" id="mysearch" placeholder="Search Item No" oninput="this.value = this.value.toUpperCase()">     
+                    <button class = "btnx">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>   
-                 
-
                 </div>
-
+            
                 <div class="nav-choose">
 
-                    <!-- <div class = "nav-arri" >Customer
-                    </div>    -->
+                    <div class = "transaction" onclick="OpenTransac()">
+                        <img src="./transaction.png" style ="width:30px; height:25px; border-radius:5px;background-color: transparent;">
+                        <div id="trans-list1" style="display: none;">
+                            <ul id="trans-list2">
+                                <li onclick="CreateClient()">Create Customer</li>
+                                <li>Create Order</li>
+                                <li>View Order</li>
+                                <li>Create Pull Out</li>
+                                <li>View Pull Out</li>
+                            </ul>
+                        </div>
+                    </div>  
+
 
                     <div class = "nav-arri" onclick="toggleArrival()">
-                        <img src="./ARRIVAL.png" style ="width:25px; height:25px; border-radius:5px;background-color: transparent;">
-                            <div class="ListMonth" style="display: none;">
+                        <!-- <img src="./arrival.png" style ="width:30px; height:25px; border-radius:5px;background-color: transparent;"> -->
+                        <img src="./arrival.png" style ="width:30px; height:25px; border-radius:10px; background-color: transparent;"> 
+                        <div class="ListMonth" style="display: none;">
                                 <ul id="myMList" ></ul>
-                            </div>
-                        
+                            </div>   
                     </div>   
                     
                     <div id="ListMonthArrival" style="display: none;">
                         <ul id="myArrival"></ul>
                     </div>  
 
-                        
-                                  
-
                     <div class = "nav-brand" onclick="toggleBrand()">
-                        <img src="./BRAND.png" style ="width:25px; height:25px; border-radius:10px; background-color: transparent;">
+                        <img src="./BRAND.png" style ="width:30px; height:25px; border-radius:10px; background-color: transparent;">
                         <div class="ListBrand" style="display: none;">
                             <ul id="mybList" ></ul>
                         </div>
                     </div>
 
                     <div class = "nav-category" onclick="toggleCategory()">
-                        <img src="./category.png" style ="width:25px; height:20px; border-radius:10px;">
+                        <img src="./category.png" style ="width:30px; height:20px; border-radius:10px;">
                             <div class="ListCategory" style="display: none;"> 
                                 <ul id="mycList"></ul>
                             </div>
@@ -84,7 +92,87 @@
 
                 </div>
             </div>
-    
+    <!-- <div id="Customer"></div> -->
+
+    <!-- ***********************  client  Entry *****************                     -->
+                    <div class="Client0">
+                        <div class="Client01"> 
+                            <h1 style="text-align: center; font-size: 2rem; padding: 10px 0px; background-color: white;">Customer Entry</h1>
+                            <div class="Client02">
+                                <button onclick="CreateClient1(true)" class="Client03">Create</button>
+                                <button onclick="ViewCustomer('')" class="Client03">Open</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="Client11" style="display: none;">
+                        <div class ="Client">
+                            <div class ="Client2">
+                                <h1 style="text-align: center; padding: 10px 0px; background-color: white;">Customer Info</h1>
+                                <div class ="xx1">
+                                    <label for="CName" class="LabelQty" >Name</label>
+                                    <input type="text" class="LabelQty" id="CName" name="SName" style="padding: 0px 5px;"  required placeholder="Customer Name"
+                                        oninput="this.value = this.value.toUpperCase()">
+                                </div>  
+                                <div class ="xx1">
+                                    <label for="CcontactName" class="LabelQty" >Contact Name</label>
+                                    <input type="text" class="LabelQty" id="CcontactName" name="SContactName"  style="padding: 0px 5px;" required placeholder="Contack Name"
+                                        oninput="this.value = this.value.toUpperCase()">
+                                </div>                              
+                                <div class ="xx1">  
+                                    <label for="CCode" class="LabelQty" >Code </label>
+                                    <input type="text" class="LabelQty" id="CCode" name="SCode"  style="padding: 0px 5px;background-color: rgb(147, 147, 246);" minlength="1" maxlength="5" readonly> 
+                                </div>
+                                <div class ="xx1">
+                                    <label for="CAddr" class="LabelQty" >Address </label>
+                                    <textarea type="text" class="LabelQty" id="CAddr" name="SAddr" rows="3" cols="30dvw" style="font-size: 1rem; width: 80%; background: white;"  required oninput="this.value = this.value.toUpperCase()"></textarea>
+                                </div>
+                                <div class ="xx1">
+                                    <label for="CContact" class="LabelQty" >Contact Number </label>
+                                    <input type="tel" id="CContact" name="SContact"  oninput="this.value = this.value.replace(/[^0-9]/g, '');"  style="padding: 0px 5px;" placeholder="09171234567" required> 
+                                </div>  
+                                <div class ="xx1">
+                                    <label for="CDeliver" class="LabelQty" >Deliver To </label>
+                                    <input type="text" id="CDeliver" name="SDeliver" style="padding: 0px 5px;"  required oninput="this.value = this.value.toUpperCase()"> 
+                                </div>         
+                                <div class ="xx1">
+                                    <label for="CTerms" class="LabelQty" >Terms </label>
+                                    <input type="number" id="CTerms" name="STerms" style="padding: 0px 5px;" value="0" min="0" max="999"> Days
+                                </div>                                                                            
+                                <div class="xbtn">
+                                        <div class="xbtn1"><button type="button" class="Addbuton" onclick="filesaveObj()">Save</button></div>
+                                        <div class="xbtn1"><button type="button" class="Addbuton" onclick="ClientBack()" >Back</button></div>
+                                </div>                             
+                            </div>
+                        </div>
+                    </div>
+<!-- *************************** Open customer                     -->
+
+
+                    <div class="CustomerTable1" style="display: none;" >
+                            <div class ="CustomerTable1-1">
+                                <div class ="CustomerTable1-2-1">
+                                    <input type="text" id="CSearch" style="border: none; padding:5px" placeholder="Search Customer" oninput="this.value = this.value.toUpperCase()">
+                                </div>
+                                <div class ="CustomerTable1-2" onclick="ClientBack1()" > Back</div>
+                            </div>                       
+                            <div class ="CustomerTable2">   
+                                <table id="CustomerTable3">
+                                        <thead>
+                                            <tr>
+                                                <th>Idx</th>
+                                                <th>Code</th>
+                                                <th>Customer</th>
+                                                <th>Name</th>
+                                                </tr>
+                                            </thead>
+                                    <tbody></tbody>
+                                </table> 
+                            </div>  
+                    </div>
+
+<!-- ***********************  client end - Entry *****************                     -->      
+
+
         <div class="image">Product Version 3.5
             </div>
                 <div id="customAlert" class="overlay">
@@ -92,9 +180,8 @@
                     <div class="alert-box">   
                         <div class="photoView">
                             <img id="photoimg">
-                           <div id ="myplus" onclick="AddOrder()" style="display: none;"> <h5 style="border-radius: 50%;">+</h5> </div>   
+                           <div id ="myplus" onclick="AddOrder2()" style="display: none;"> <h5 style="border-radius: 50%;">+</h5> </div>   
                         </div>
-                      
                         <div class="detailItems">
                             <p id="p0"></p> 
                             <p id="p1"></p>
@@ -108,15 +195,73 @@
                         <div class="center-Btn">
                             <button class="close-btn" onclick="closeCustomAlert()">CLOSE</button>
                         </div>
+
+                        <div id="QtyAdd" style="display: none;" >
+                            <div id="QtyAdd2">
+                                <h1 style="text-align: center; margin :0; background-color: white;">Add Quantity</h1>
+                                <div id="QtyAdd3">
+
+                                    <div class="QtyDetail">
+                                        <div class ="xx1">
+                                            <label for="GetPrice" class="LabelQty">Price</label>
+                                            <input type="number" class="LabelQty" id="GetPrice" min="0" max="100000" required placeholder="Price">
+                                        </div>
+                                        <div class ="xx1">
+                                            <label for="GetQty" class="LabelQty">Quantity</label>
+                                            <input type="number" class="LabelQty" id="GetQty" min="0" max="100000" value="0" required placeholder="Quanty">
+                                        </div>
+                                    </div>
+                                    <div class="QtyDetail">
+                                        <div class ="xx1">
+                                            <label for="Getdisc1" class="LabelQty">Discount 1</label>
+                                            <input type="number" class="LabelQty" id="Getdisc1" value="0" min="0" max="100" required placeholder="Discount">
+                                        </div>
+                                        <div class ="xx1">
+                                            <label for="Getdisc2" class="LabelQty">Discount 2</label>
+                                            <input type="number" class="LabelQty" id="Getdisc2" value="0" min="0" max="100" required placeholder="Discount">
+                                        </div>
+                                    </div>
+                                    <div class="QtyDetail">
+                                        <div class ="xx1">
+                                            <label for="GetNetPrice" class="LabelQty">Net Price</label>
+                                            <input type="number" class="LabelQty" id="GetNetPrice" value="0" min="0" max="100000" readonly placeholder="Net Price">
+                                        </div>
+                                        <div class ="xx1">
+                                            <label for="GetAmt" class="LabelQty">Amount</label>
+                                            <input type="number" class="LabelQty" id="GetAmt" value="0" min="0" max="100000" readonly placeholder="Amount">
+                                        </div>
+                                    </div>
+                                </div>     
+                                <div class="xbtn">
+                                    <div class="xbtn1"><button  class="Addbuton" >Add</button></div>
+                                    <div class="xbtn1"><button  class="Addbuton" >Previous</button></div>
+                                    <div class="xbtn1"><button  class="Addbuton" onclick="QtyBack()" >Back</button></div>
+                                </div>  
+                                     
+                            </div>
+                         </div>
+
+
                     </div>
                 </div> 
             </div>    
         </div> 
+
+
+        
+        
         <div id="base">
             <div class ="base-txt"> hello world</div>
         </div>
+        <div id="Customer" style="display: none;" > 
+            <div id="Customer1">
+                
+            </div>
+        </div>
     </div>
-    
+</div>   
 </body>
 <script src="./presentation2.js"></script> 
+<script src="./ClientInfo.js"></script> 
+
 </html>
