@@ -97,7 +97,7 @@
            table-layout: auto; 
             border: 1px solid black;
             padding:2px 2px; 
-            font-size:  clamp(8px, 16px + .5vw, 2rem);  
+            font-size:  clamp(8px, 10px + .5vw, 2rem);  
             background-color: rgb(228, 226, 226);
         }
 
@@ -108,10 +108,10 @@
          }
 
         td{
-            padding: 10px 5px;
+            padding: 10px 2px;
             border: 1px solid #777777;
             background: rgb(179, 224, 80);
-            font-size:  clamp(8px, 12px + .6vw, 2rem); 
+            font-size:  clamp(8px, 10px + .5vw, 2rem); 
          }
 
         /* tr:nth-child(even){
