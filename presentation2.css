@@ -245,9 +245,7 @@ li{
     margin-top:5px;
     box-sizing: border-box;
     display: flex;
-     /* display: inline-flex;  */
     flex-wrap:wrap;
-    /* flex: 0 0 auto; */
     width: 100%; 
     height: 100dvh;
     justify-content:space-evenly;
@@ -532,26 +530,7 @@ li{
         border-radius: 50%;
         background-color: blue; 
     }
-    #Customer1{
-        position: absolute;
-        background-color: rgb(33, 9, 251);    
 
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-  /* background-color: coral; */
-    }
-    #Customer{
-            bottom: 0;
-            position: absolute;
-            width: 100dvw;
-            height: 7dvh;
-            white-space: nowrap;
-            color: white;
-            font-family: sans-serif; 
-            border-radius: 2px;
-            background-color: rgb(33, 9, 251);
-    }
 .QtyDetail{
     width: 100%;   
     background: #dcdcd2; 
@@ -589,7 +568,7 @@ li{
     /* max-height: max-content; */
 }
 
-.xbtn1, .xx1{
+.xx1{
     background: transparent;
     padding: 2px 0px;
     align-items: center;
@@ -603,15 +582,18 @@ li{
         flex-direction: row;
         background:linear-gradient(90deg, #0562f6, #f81f1f);
         align-items: center;
+        padding: 5px ;
         /* width: auto; */
 }
 .LabelQty{
-    /* font-size: 1rem; */
-    font-size : clamp(8px, 10px + 1dvw, 2rem);
-    background: #dcdcd2; padding: 0px 5px;
+ 
+    font-size : clamp(8px, 8px + 2dvw, 2rem);
+     /* font-size: clamp(8px, .5em + 4vw , 2rem); */
+    background: #dcdcd2; padding: 0px 3px;
+     box-sizing: border-box;
     /* border: 1px solid rgb(6, 6, 6); */
 }
-.Addbuton {
+/* .Addbuton {
     font-size: clamp(8px, 1rem , 2rem);
     width: max-content;
     background-color: #050505;
@@ -621,7 +603,19 @@ li{
     border-radius: 10px;
     cursor: pointer;        
     }
-.Addbuton:hover{
+     */
+.xbtn1{
+    padding: 5px 10px;
+    align-items: center;
+    display: flex;
+    flex-direction: row;  
+    /* background: transparent;  */
+    background-color: rgb(6, 6, 6);
+    color: rgb(255, 255, 255);
+    border-radius: 10px;
+}
+.xbtn1:hover{
     background-color: rgb(255, 255, 255);
     color: rgb(3, 3, 3);
+    font-weight: 700;
 }        

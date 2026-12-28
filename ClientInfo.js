@@ -1,3 +1,5 @@
+
+let Transaction='';
 function CreateClient(){
     // alert("hello");
     document.querySelector(".Client0").style.display="block"
@@ -16,27 +18,29 @@ function CreateClient1(no){
     }
     document.querySelector(".Client0").style.display="none"
     document.querySelector(".Client11").style.display="block"
-    
-    // ViewCustomer()
 }
-
+function RemoveLocal(){
+  localStorage.removeItem("Invoice");
+  alert("detele data local Storage...")
+}
 function ClientBack() {
     document.querySelector(".Client11").style.display="none";
+     document.getElementById("CSearch").value='';
 }
 function ClientBack1() {
     document.querySelector(".CustomerTable1").style.display="none"
-    // alert("click")
+    document.getElementById("CSearch").value='';
 }
 
 function filesaveObj(){
     let nCode, client=[];
-    // let SName= document.getElementById("CName").value;
+    document.getElementById("CSearch").value='';
     // console.log(SName);
       document.querySelector(".Client11").style.display="none"
       const user = JSON.parse(localStorage.getItem("Client"));
       // console.log("load user ",user);
       if(user===null){
-         alert(" not found")
+        //  alert(" not found")
           nCode ='C-0001'
               client=[{"Customer":document.getElementById("CName").value,
               "Name":document.getElementById("CcontactName").value,
@@ -66,22 +70,9 @@ function filesaveObj(){
               user[SearchCode].Contact = document.getElementById("CContact").value;
               user[SearchCode].Deliver = document.getElementById("CDeliver").value;
               user[SearchCode].Terms = document.getElementById("CTerms").value;
-              
-              // user.push(client)
-               localStorage.setItem("Client",JSON.stringify(user));
-              // console.log(" edited ",user);
-              //  console.log(" data obj ",user);
-              //  console.log(" data string ",JSON.stringify(user))
+              localStorage.setItem("Client",JSON.stringify(user));
           }else{
-             let xcode ='0000'+String(user.length);
-              // tCode='C-'+xcode.slice(-3);
-              // client[0].Customer = document.getElementById("CName").value;
-              // client[0].Name = document.getElementById("CcontactName").value;
-              // client[0].Code = 'C-'+xcode.slice(-3);
-              // client[0].Address = document.getElementById("CAddr").value;
-              // client[0].Contact = document.getElementById("CContact").value;
-              // client[0].Deliver = document.getElementById("CDeliver").value;
-              // client[0].Terms = document.getElementById("CTerms").value;            
+             let xcode ='0000'+String(user.length);            
               client={"Customer":document.getElementById("CName").value,
                   "Name":document.getElementById("CcontactName").value,
                   "Code":'C-'+xcode.slice(-3),
@@ -97,8 +88,13 @@ function filesaveObj(){
       }
   }
 
+   const tinputField = document.getElementById("TransactionSearch");
+        tinputField.addEventListener("input", (event) => {
+        ViewTransRecord(event.target.value);
+  });
+
   const inputField = document.getElementById("CSearch");
-  inputField.addEventListener("input", (event) => {
+    inputField.addEventListener("input", (event) => {
       // display.textContent = event.target.value;
       // console.log(" input  ", event.target.value)
       ViewCustomer(event.target.value)
@@ -138,9 +134,471 @@ function filesaveObj(){
                             });
                         tableBody2.appendChild(row);     
                     }
-              })
-        
+              })    
     } 
 
+
+let GetCustomer, GetName, GetAddress,GetContact, GetDeliver, GetTerms = ''; 
+let GetPrice;
+let MyOrder=[];
+
+function ViewTransaction(SO){
+     if(SO === 'SO'){
+          Transaction="Invoice";
+          ViewTransRecord('');
+     }else {
+        Transaction="PullOut";
+        ViewTransRecord('');
+     }          
+}
+
+
+function ViewTransRecord(Slook){ 
+    document.querySelector(".TransactionTable1").style.display="block";
+    document.querySelector(".Client0").style.display="none"
+    const Trans = JSON.parse(localStorage.getItem(Transaction));
+    const tableBody2 = document.querySelector("#TransactionTable3 tbody");
+    tableBody2.innerHTML = "";
+    if(Trans !== null){
+     Trans.sort((a,b) => a.date.localeCompare(b.date));
+    // cMyOrderonsole.log("tempmem  ",  tempmem[0].data.length);
+      Trans.forEach((data1, index) => {             
+            if(data1.Customer.includes(Slook)){
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        // xdate =new Date(data1[index].date).toLocaleDateString(); 
+                        xdate = new Date(data1.date).toLocaleDateString()
+                        xamt =con_price(data1.Amount)
+                        row.innerHTML = `
+                        <tr>
+                        <td>${data1.invoice}</td>
+                        <td>${xdate}</td>
+                        <td>${data1.Customer}</td>
+                        <td>${xamt}</td>
+                        </tr> `;
+                        row.addEventListener("click", function() {
+                            
+                            MyOrder[0] =Trans[index];
+                            console.log(" tranfer file ", MyOrder)
+                            document.getElementById("ChoosePickCustomer").innerText = data1.Customer;
+                            document.getElementById("CustomerPO").innerHTML= Transaction+" : "+data1.invoice;
+                            document.querySelector(".TransactionTable1").style.display="none";
+                            document.querySelector(".CustomerOrderTable1").style.display = "block";
+                            document.getElementById("CustomerOrder").style.display="block"
+                            Add = true;
+                            AddDisplay(Add);
+                            viewCustomerOrder('')
+
+                            });
+                        tableBody2.appendChild(row);  
+                }           
+            })
+    }
+}
+
+function TransBack1(){
+     document.querySelector(".TransactionTable1").style.display="none";
+}    
+
+function ViewChooseCustomer(Slook){ 
+    document.querySelector(".CustomerTable1").style.display="block";
+    document.querySelector(".Client0").style.display="none"
+    const CustomerUser = JSON.parse(localStorage.getItem("Client"));
+    const tableBody2 = document.querySelector("#CustomerTable3 tbody");
+    CustomerUser.sort((a,b) => a.Customer.localeCompare(b.Customer));
+    tableBody2.innerHTML = "";
+    // console.log("tempmem  ",  tempmem[0].data.length);
+      CustomerUser.forEach((data1, index) => {             
+            if(data1.Customer.toUpperCase().includes(Slook)){
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        row.innerHTML = `
+                        <tr>
+                        <td>${index}</td>
+                        <td>${data1.Code}</td>
+                        <td>${data1.Customer}</td>
+                        <td>${data1.Name}</td>
+                        `;
+                        row.addEventListener("click", function() {
+                                // alert("customer  "+ data1.Code  )
+                                const btcode = data1.Code;
+                                // document.querySelector(".CustomerTable1").style.display="none";
+                                document.getElementById("ChoosePickCustomer").innerText = data1.Customer;
+                             
+                                // console.log("transction ",  Transaction);
+
+                                const DataInvoice = JSON.parse(localStorage.getItem(Transaction));
+                                if(DataInvoice === null) {
+                                    alert("First Transaction ..."); 
+                                    GetInvoice ="000001"; }
+                                else {
+                                    // console.log("database ",DataInvoice)
+                                    const last = DataInvoice.length;
+                                    //  console.log("last order ",DataInvoice.at(-2)?.invoice);
+                                    // console.log("numer ",last)
+                                    GetInvoice =last+1;
+                                    // console.log("last lastNumber "+GetInvoice)
+                                }
+                                document.getElementById("CustomerPO").innerHTML= Transaction+" : "+GetInvoice;
+                                GetCustomer = data1.Customer;
+                                GetName = data1.Name;
+                                // document.getElementById("CCode").value = data1.Code;
+                                GetAddress = data1.Address;
+                                GetContact = data1.Contact;
+                                GetDeliver = data1.Deliver; 
+                                GetTerms = data1.Terms; 
+                                MyOrder=[{
+                                    "date": new Date(),
+                                    "Customer" : data1.Customer,
+                                    "invoice" : Number(GetInvoice),
+                                    "Name" : data1.Name,
+                                    "Address" : data1.Address,
+                                    "Contact" : data1.Contact,
+                                    "Deliver" : data1.Deliver, 
+                                    "Terms" : data1.Terms,
+                                    "Amount" :0,
+                                    "ListItem":[]                                    
+                                }]
+                                // console.log("cutomer ", MyOrder)
+
+                               document.querySelector(".CustomerTable1").style.display="none";                                 
+                            });
+                        tableBody2.appendChild(row);     
+                    }
+              })
+        
+    }
+    
+    function InvoiceExit(){
+        Add = false;
+        AddDisplay(Add);
+        Transaction='';
+        MyOrder=[];
+        document.getElementById("ChoosePickCustomer").innerText='Customer'
+        document.getElementById("CustomerOrder").style.display="none"
+        document.getElementById("ChooseCustomerOrder").style.display="flex";
+        document.querySelector(".ListCategory").style.display = "none";
+        document.querySelector(".ListBrand").style.display = "none";
+        document.querySelector(".ListMonth").style.display = "none";
+        document.querySelector(".image").style.display = "none";
+    }
+
+
+function ChooseCustomerName(){
+        // alert("CHoose Customer")
+
+         ViewChooseCustomer('');
+        // console.log(" Client "+ ` ${GetCustomer} ${GetName} ${GetAddress} ${GetContact} ${GetDeliver} ${GetTerms}`)
+        Add = true;
+        AddDisplay(Add);
+    }
+
+function viewCustomerOrder(){
+    if(MyOrder.length === 0){
+        alert("No Items Record") 
+    }
+    else {     /// condition get
+        document.querySelector(".CustomerOrderTable1").style.display = "block";
+        const tableBody2 = document.querySelector("#CustomerOrderTable3 tbody");
+        tableBody2.innerHTML = "";
+        // console.log("Data ",  MyOrder[0].Customer);
+        MyOrder[0].ListItem.forEach((data1, index) => {             
+                    // console.log("total  ",data1.ListItem.length)
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        row.innerHTML = `
+                        <tr>
+                            <td>${data1.Partno}</td>
+                            <td>${data1.Desrip}</td>
+                            <td>${data1.Price}</td>
+                            <td>${data1.Qty}</td>
+                            <td>${data1.Disc1}</td>
+                            <td>${data1.Disc2}</td>
+                            <td>${data1.Amt}</td>
+                        </tr>
+                        `;
+                            row.addEventListener("click", function() {
+                                console.log("index " ,index)
+                                
+                            document.getElementById('Dis-part').innerText = "Part no : "+data1.Partno; 
+                            document.getElementById('Myidx').value = index; 
+                            document.getElementById('EditQty').value = data1.Qty;
+                            document.getElementById('EditPrice').value= data1.Price;
+                            document.getElementById('Editdisc1').value=data1.Disc1;
+                            document.getElementById('Editdisc2').value=data1.Disc2;
+                            document.getElementById('EditNetPrice').value = data1.NetPrice;
+                            document.getElementById('EditAmt').value = data1.Amt;
+                            document.querySelector(".CustomerOrderTable1").style.display = "none";
+                            document.getElementById("QtyEdit").style.display="block";                                   
+                            });
+                        tableBody2.appendChild(row);     
+                    // }
+              }) 
+    } // end else              
+}  //end viewCustomerOrder  
+
+function SaveEditOrder(){   
+    const idx = document.getElementById('Myidx').value;
+    let xprice = document.getElementById('EditPrice').value;
+    let xqty = document.getElementById('EditQty').value
+    let xdisc1 = document.getElementById('Editdisc1').value;
+    let xdisc2 = document.getElementById('Editdisc2').value;
+    let xEditNetPrice = document.getElementById('EditNetPrice').value;
+    let xEditAmt = document.getElementById('EditAmt').value;
+    console.log("Index",idx)
+    console.log("discount  ",xdisc1,"  :",xdisc2)
+    MyOrder[0].ListItem[idx].Price= Number(xprice);
+    MyOrder[0].ListItem[idx].Qty= Number(xqty);
+    MyOrder[0].ListItem[idx].Disc1 = Number(xdisc1);
+    MyOrder[0].ListItem[idx].Disc2 = Number(xdisc2);
+    MyOrder[0].ListItem[idx].NetPrice= Number(xEditNetPrice);
+    MyOrder[0].ListItem[idx].Amt= Number(xEditAmt);
+    document.getElementById("QtyEdit").style.display="none";
+    console.log("data ",MyOrder[0].ListItem)
+}
+
+function DeleteEditOrder(){
+    const idx = document.getElementById('Myidx').value;
+    MyOrder[0].ListItem.splice(idx,1);
+    document.getElementById("QtyEdit").style.display="none";
+}
+function EditQtyBack(){    
+    document.getElementById("QtyEdit").style.display="none";
+}
+function ExitCustomerOrder(){
+    document.querySelector(".CustomerOrderTable1").style.display = "none";
+}
+
+function Order(SO){
+    if(SO === 'SO'){
+        Transaction="Invoice";
+        AddDisplayCustomer(true)
+        document.getElementById("ChooseCustomerOrder").style.display="none";
+    }else{
+        Transaction="PullOut";
+        AddDisplayCustomer(true)
+        document.getElementById("ChooseCustomerOrder").style.display="none";
+    }
+}
+
+function EditOrder(){
+    document.getElementById("QtyAdd").style.display="block";
+}
+
+function AddMyOrder(check){
+
+    let OrderPrice = document.getElementById('GetPrice').value
+    let OrderBrand = document.getElementById('p0').innerText;
+    let OrderPartno = document.getElementById('p1').innerText;
+    let OrderDesrip = document.getElementById('p3').innerText;
+    let OrderCategory = document.getElementById('p4').innerText;
+
+    let OrderQty = document.getElementById('GetQty').value;
+    let OrderDisc1 = document.getElementById('Getdisc1').value;
+    let OrderDisc2 = document.getElementById('Getdisc2').value;
+    let OrderNetPrice = document.getElementById('GetNetPrice').value;
+    let OrderAmt = document.getElementById('GetAmt').value;
+   
+    OrderBrand = OrderBrand.trim();
+    OrderBrand = OrderBrand.split(" ").slice(2).join(" ");
+
+    OrderPartno = OrderPartno.trim();
+    OrderPartno = OrderPartno.split(" ").slice(3).join(" ");
+
+    OrderDesrip = OrderDesrip.trim();
+    OrderDesrip = OrderDesrip.split(" ").slice(2).join(" ");
+
+    OrderCategory = OrderCategory.trim();
+    OrderCategory = OrderCategory.split(" ").slice(2).join(" ");
+
+   xListItem={
+        "Brand":OrderBrand,
+        "Partno":OrderPartno,
+        "Desrip":OrderDesrip,
+        "Category":OrderCategory,
+        "Price":Number(OrderPrice),
+        "Qty":Number(OrderQty), "Disc1":Number(OrderDisc1),
+        "Disc2":Number(OrderDisc2),"NetPrice": Number(OrderNetPrice),
+        "Amt":Number(OrderAmt)
+    }
+
+     MyOrder[0].ListItem.push(xListItem);
+     const Sumtotal = MyOrder[0].ListItem.reduce((sum, item) => sum + item.Amt, 0);
+     MyOrder[0].Amount = Sumtotal;
+    //  console.log("sum   ",Sumtotal)
+    //  console.log("Data total order ", MyOrder)
+    document.getElementById("TableOrderCaption2").innerText =con_price(Sumtotal)
+    document.getElementById("QtyAdd").style.display="none";
+    document.getElementById('customAlert').style.display = 'none';
+    viewCustomerOrder();
+}   
+
+function saveCustomerOrder(){
+    const vcust = document.getElementById("ChoosePickCustomer").innerText;
+    console.log("databaste  ",MyOrder)
+    if(vcust !=='Customer'){
+            // console.log("order save ", MyOrder)
+            
+        const InvoiceData = JSON.parse(localStorage.getItem(Transaction));
+
+            if(InvoiceData === null) {
+                    alert("transaction first invoice Save..")
+                    localStorage.setItem(Transaction,JSON.stringify(MyOrder));
+            }else {
+                // console.log("MAsted ", InvoiceData)
+                // console.log("temp ", MyOrder)
+                const userid = InvoiceData.findIndex(u => u.invoice === MyOrder[0].invoice)
+                // console.log("index ", userid)
+                
+                if(userid !== -1){
+                    // alert ("true")
+                    // console.log(" index ",`${userid}   ${InvoiceData[userid].invoice}   ${MyOrder[0].invoice}` )
+                    InvoiceData.splice(userid,1);
+                    InvoiceData.push(MyOrder[0])
+                    alert("Transaction Save.. Edited Record")
+                    // console.log("SAve master ", InvoiceData)
+                    localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
+                }else {
+                    InvoiceData.push(MyOrder[0])
+                    alert("Transaction Save.. New Record")
+                    // console.log("SAve master ", InvoiceData)
+                    localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
+                }
+                
+            }      
+    } else
+        alert ("Customer Not Entered Transaction Not Save..")
+}
+
+function PrintCustomerOrder(){
+    // alert("get data")
+    document.getElementById("PrintArea").style.display="block";
+    // const printPoNo= document.getElementById("CustomerPO").innerText;
+    //  console.log("custoemr",printPoNo);
+   
+
+//    print data PSalesman PDate PAddress PDeliver PName
+    document.getElementById("PntTransactionHead").innerText = Transaction;
+    document.getElementById("PntTransaction").innerText = Transaction+" : "+  MyOrder[0].invoice;
+    document.getElementById("PAddress").innerText= "Address : "+ toTitleCase(MyOrder[0].Address);
+    document.getElementById("PDate").innerText= "Date : "+ new Date(MyOrder[0].date).toDateString();
+    document.getElementById("PDeliver").innerText= "Deliver To : "+ MyOrder[0].Deliver
+    document.getElementById("PTerms").innerText= "Terms : "+ MyOrder[0].Terms +" Days"
+    document.getElementById("PCustomer").innerText= "Customer : "+ toTitleCase(MyOrder[0].Customer)
+    document.getElementById("PSalesman").innerText= "SalesMan : " +toTitleCase(SalesMan);
+    document.getElementById("PName").innerText= "Contact Name : " + toTitleCase(MyOrder[0].Name);
+    document.getElementById("PContact").innerText= "Contact No# : " +MyOrder[0].Contact;
+    // PrintTable();
+    printorder()
+}
+
+function  printorder(){
+    const tableBodyx = document.querySelector('#Print-table-body');
+    tablerow = ''; 
+
+           tablerow +=` <div class="HeadOne">
+                        <div class="Ddet" style="width:25vw;">Partno</div>
+                        <div class="Ddet" style="width:15vw;">Brand</div>
+                        <div class="Ddet" style="width:10vw;text-align:right">Price</div>
+                        <div class="Ddet" style="width:5vw;text-align:center">Qty</div>
+                        <div class="Ddet" style="width:5vw;text-align:center">Disc1</div>
+                        <div class="Ddet" style="width:12vw; text-align:right">Amount</div>
+                    </div>`     
+    MyOrder[0].ListItem.forEach(row => {
+        let xprice = row.Price.toFixed(2);
+        let xamt = row.Amt.toFixed(2);
+        let xdisc1 = Number(row.Disc1);
+        let xdisc2 = Number(row.Disc2);
+        let xdisc='0';
+        switch (xdisc1 + xdisc2 !== 0) {
+            case xdisc1 === 0 && xdisc2 !== 0:
+                xdisc = String(xdisc2);
+                break;
+            case xdisc1 !== 0 && xdisc2 === 0:
+                xdisc = String(xdisc1);
+                 break;
+            case xdisc1 !== 0 && xdisc2 !== 0:
+                xdisc = String(Number(xdisc1) +"/" + Number(xdisc2)); 
+                 break;                                                          
+            }
+           console.log("discount  "+ xdisc)            
+
+          tablerow += `
+            <div class="Header">
+                <div class="HeadOne">
+                    <div class="Ddet" style="width:25vw;">${row.Partno}</div>
+                    <div class="Ddet" style="width:15vw;">${row.Brand}</div>
+                    <div class="Ddet" style="width:10vw;text-align:right">${xprice}</div>
+                    <div class="Ddet" style="width:5vw;text-align:center">${row.Qty}</div>
+                    <div class="Ddet" style="width:5vw;text-align:center">${xdisc}</div>
+                    <div class="Ddet" style="width:12vw;text-align:right">${xamt}</div>
+                </div>  
+                <div >
+                    <div class="PBdesc">${row.Desrip}</div>
+                </div>                
+            </div>
+
+        `;
+
+      tableBodyx.innerHTML = tablerow;
+    });
+}
+
+
+// function printorder(){
+//         const tableBody2 = document.querySelector("#Print-table-body tbody");
+//         tableBody2.innerHTML = "";
+//         MyOrder[0].ListItem.forEach((data1, index) => {             
+//                         const row = document.createElement("tr");
+//                         row.dataset.index = index; 
+//                         let reprice = con_price(data1.Price);
+//                         let reamt = con_price(data1.Amt);
+//                         row.innerHTML = `
+//                         <tr>
+//                             <td>${data1.Partno}</td>
+//                             <td>${data1.Brand}</td>
+//                             <td>${data1.Desrip}</td>
+//                             <td>${reprice}</td>
+//                             <td>${data1.Qty}</td>
+//                             <td>${data1.Disc1}</td>
+//                             <td>${data1.Disc2}</td>
+//                             <td>${reamt}</td>
+//                         </tr>`;       
+//                         //  row.addEventListener("click", function() {  
+                    
+//                         //      });
+//                         tableBody2.appendChild(row);     
+//               }) 
+//     }       
+
+
+
+
+function toTitleCase(str) {
+  return str
+    .toLowerCase()
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
+function PrintAreaBack(){
+    document.getElementById("PrintArea").style.display="none";
+}
+
+      // document.getElementById("Customer").style.display="block";
+
+          // SalesOrder ='SO-0001'
+          //     client=[{"TransCode":document.getElementById("VTransCode").value,
+          //     "Customer":document.getElementById("VCustomer").value,
+          //     "Invoice":nCode,
+          //     "Address":document.getElementById("VAddress").value,
+          //     "Contact":document.getElementById("VContact").value,
+          //     "Deliver":document.getElementById("VDeliver").value,
+          //     "Terms":document.getElementById("VTerms").value,
+          //     "Note":document.getElementById("VNote").value,  
+          //     "Date":document.getElementById("VDate").value,  
+          //     }];
+    
 
 

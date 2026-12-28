@@ -1,9 +1,10 @@
 
 
   let brand, items,category = []; // GLOBAL ITEM NAME
-  let Add = true;
+  let Add = false;
   const MySrp = 0.60;
-  let rPRICE = 0;
+  let rPRICE = 0; 
+  let SalesMan='';
   let promomsg ='';
 
   let masterPermit = [];
@@ -33,11 +34,13 @@
         let xfound = false;
         const storeData = localStorage.getItem('MyPermision')
         if (storeData !== null) {
-            const myData = JSON.parse(storeData)
+            const myData = JSON.parse(storeData);
             GetEmail = myData.userEmail;
+            SalesMan = myData.userfname + " "+myData.userlname;
             try {
                 const parseData = JSON.parse(storeData);
                 GetEmail = parseData.userEmail;
+                
                 document.querySelector('.permision').style.display = 'none';
                 ///// localstore true else not functioning
                 loadDataPermit(GetEmail, myData);
@@ -124,7 +127,7 @@
                           myfile2 = myfile.find(key => key.userEmail === xGetEmail && key.permission === true)
                           rPRICE = myfile2.pricefor;  /// price for adding cost  
 
-                         document.querySelector('.image').innerHTML= "You are Now Authorized to View.. Ver 4.0";
+                         document.querySelector('.image').innerHTML= " Price List Ver 4.0";
                           getJSONcategory();
                           getJSONbrand();
                           getJSONitems();
@@ -301,6 +304,7 @@ fetch(dropboxUrl)
 
 function ViewItem2(data1,LookItem) {
 const myimage = document.querySelector(".image");
+document.querySelector(".image").style.display = "flex";
 //   const output = document.querySelector("box1");
   //data1.sort((a,b) => a.partno.localeCompare(b.partno))
   data1.sort((a,b) => a.brand.localeCompare(b.brand) || a.category.localeCompare(b.category) || a.partno.localeCompare(b.partno));
@@ -324,7 +328,7 @@ const myimage = document.querySelector(".image");
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
                                       AddDisplay(Add);
-                                          document.getElementById('GetPrice').value =  data1.price;
+                                          document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
@@ -371,19 +375,24 @@ function con_price(nPrice){
 
 function AddDisplay(boolean){
     if(boolean){
-       document.getElementById('myplus').style.display="block";
-        document.getElementById("Customer").style.display="block"; }
+       document.getElementById('myplus').style.display="block";}
+    //    document.getElementById("CustomerOrder").style.display="block"; 
     else {
-      document.getElementById('myplus').style.display="none";
-      document.getElementById("Customer").style.display="none";}
+      document.getElementById('myplus').style.display="none";}
+    //   document.getElementById("CustomerOrder").style.display="none";
+}
 
-    // document.getElementById('QtyAdd').style.display="block";
-
+function AddDisplayCustomer(boolean){
+    if(boolean){
+       document.getElementById("CustomerOrder").style.display="block"; }
+    else {
+      document.getElementById("CustomerOrder").style.display="none";}
 }
 
 
 function ViewBrand2(data1,LookItem) {
 const myimage = document.querySelector(".image");
+document.querySelector(".image").style.display = "flex";
 //   const output = document.querySelector("box1");
 //  data1.sort((a,b) => a.brand.localeCompare(b.brand));
    data1.sort((a,b) => a.brand.localeCompare(b.brand) || a.category.localeCompare(b.category) ||a.partno.localeCompare(b.partno));
@@ -397,7 +406,7 @@ const myimage = document.querySelector(".image");
                         row.dataset.index = index; 
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s500>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -406,7 +415,7 @@ const myimage = document.querySelector(".image");
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));
                                       const description = capitalizeWords(data1.desrip);
                                           AddDisplay(Add);
-                                          document.getElementById('GetPrice').value =  data1.price;
+                                          document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
@@ -468,6 +477,7 @@ function toggleBrand(){
 
 function ViewCategory2(data1,LookItem) {
 const myimage = document.querySelector(".image");
+document.querySelector(".image").style.display = "flex";
 //   const output = document.querySelector("box1");
 //  data1.sort((a,b) => a.partno.localeCompare(b.partno));
    data1.sort((a,b) => a.category.localeCompare(b.category) || a.brand.localeCompare(b.brand) || a.partno.localeCompare(b.partno));
@@ -481,7 +491,7 @@ const myimage = document.querySelector(".image");
                         row.dataset.index = index;
                         row.style.borderColor=`${data1.active ? "black":"red"}`; 
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s500>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -490,7 +500,7 @@ const myimage = document.querySelector(".image");
                                       let xprice =con_price(Math.round( (data1.price * rPRICE)));                                   
                                       const description = capitalizeWords(data1.desrip);
                                        AddDisplay(Add);
-                                          document.getElementById('GetPrice').value = data1.price;
+                                          document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
@@ -613,6 +623,7 @@ function toggleArrival(){
         });
 }
 
+//  ***************** GET START INPUT 
     const PriceInput = document.getElementById('GetPrice');
     const QtyInput = document.getElementById('GetQty');
     const Disc1Input = document.getElementById('Getdisc1');
@@ -620,6 +631,10 @@ function toggleArrival(){
     const NetPriceinput = document.getElementById('GetNetPrice');
     const NAmtInput = document.getElementById('GetAmt');
 
+    PriceInput.addEventListener('input', calculateTotal);
+    QtyInput.addEventListener('input', calculateTotal);
+    Disc1Input.addEventListener('input', calculateTotal);
+    Disc2Input.addEventListener('input', calculateTotal);    
 
 function calculateTotal() {
       // Use valueAsNumber (or Number()) so values aren't treated as text strings
@@ -631,30 +646,62 @@ function calculateTotal() {
       const nprice1 = (price -(price * (Disc1/100)));
       const nprice2  = (nprice1 - (nprice1 * (Disc2/100)));
       const tamt = (nprice2 * Qty)  
-    //   console.log("price input ",PriceInput)
-    //   console.log("price  ", price , nprice2);
-
       NetPriceinput.value = nprice2.toFixed(2);
       NAmtInput.value = tamt.toFixed(2);
     }
 
-    PriceInput.addEventListener('input', calculateTotal);
-    QtyInput.addEventListener('input', calculateTotal);
-    Disc1Input.addEventListener('input', calculateTotal);
-    Disc2Input.addEventListener('input', calculateTotal);
+
+// *************************** END GET INPUT 
+
+// *************************** START EDIT INPUT 
+
+    const EPriceInput = document.getElementById('EditPrice');
+    const EQtyInput = document.getElementById('EditQty');
+    const EDisc1Input = document.getElementById('Editdisc1');
+    const EDisc2Input = document.getElementById('Editdisc2');
+    const ENetPriceinput = document.getElementById('EditNetPrice');
+    const ENAmtInput = document.getElementById('EditAmt');
+
+    EPriceInput.addEventListener('input', calculateTotal2);
+    EQtyInput.addEventListener('input', calculateTotal2);
+    EDisc1Input.addEventListener('input', calculateTotal2);
+    EDisc2Input.addEventListener('input', calculateTotal2);    
+
+function calculateTotal2() {
+      // Use valueAsNumber (or Number()) so values aren't treated as text strings
+      const Eprice = EPriceInput.valueAsNumber || 0;
+      const Qty = EQtyInput.valueAsNumber || 0;
+      const Disc1 = EDisc1Input.valueAsNumber || 0;
+      const Disc2 = EDisc2Input.valueAsNumber || 0;
+      const Enprice1 = (Eprice -(Eprice * (Disc1/100)));
+      const Enprice2  = (Enprice1 - (Enprice1 * (Disc2/100)));
+      const Etamt = (Enprice2 * Qty)  
+      ENetPriceinput.value = Enprice2.toFixed(2);
+      ENAmtInput.value = Etamt.toFixed(2);
+    }
+
+
+
+// *************************** EBD EDIT INPUT 
+
 
 function GetZeroValue(){
-    // document.getElementById('GetPrice').value = data1.price;
-    document.getElementById('GetQty').value = "0";
-    document.getElementById('Getdisc1').value = "0";
-    document.getElementById('Getdisc2').value = "0";
-    document.getElementById('GetNetPrice').value = "0";
-    document.getElementById('GetAmt').value = "0";
-
+    let namt =Number(document.getElementById('GetPrice').value) * 1;
+    document.getElementById('GetQty').value = 1;
+    document.getElementById('Getdisc1').value = 0;
+    document.getElementById('Getdisc2').value = 0;
+    document.getElementById('GetNetPrice').value = namt;
+    document.getElementById('GetAmt').value = namt;
 }
+
+// ********************* EDIT INPUT 
+
+
+
 function AddOrder2(){
     // alert("Add")
     document.getElementById("QtyAdd").style.display="block";
+    
 }
 function QtyBack(){
     document.getElementById("QtyAdd").style.display="none";
