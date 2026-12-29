@@ -290,16 +290,19 @@ fetch(dropboxUrl)
 
 // **************************  items search ***********************88
 
-// function saveclick(){
-//     let myx='';
-//     myx = document.getElementById("mysearch").value.toUpperCase(); 
-//     ViewItem2(items,myx);
-// }
+function saveclick(){
+    let myx='';
+    myx = document.getElementById("mysearch").value.toUpperCase();
+    if(myx !=='') 
+        ViewItem2(items,myx);
+    else
+        alert("Enter Any Character.")
+}
 
-  const inputFieldx = document.getElementById("mysearch");
-  inputFieldx.addEventListener("input", (event) => {
-      ViewItem2(items,event.target.value)
-  });
+//   const inputFieldx = document.getElementById("mysearch");
+//   inputFieldx.addEventListener("input", (event) => {
+//       ViewItem2(items,event.target.value)
+//   });
 
 
 function ViewItem2(data1,LookItem) {
@@ -319,7 +322,7 @@ document.querySelector(".image").style.display = "flex";
                         // row.dataset.index = index;  
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -330,6 +333,7 @@ document.querySelector(".image").style.display = "flex";
                                       AddDisplay(Add);
                                           document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
+                                          document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
@@ -406,7 +410,7 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index; 
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s500>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -417,6 +421,7 @@ document.querySelector(".image").style.display = "flex";
                                           AddDisplay(Add);
                                           document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
+                                          document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
@@ -491,7 +496,7 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index;
                         row.style.borderColor=`${data1.active ? "black":"red"}`; 
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s500>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p>PART NO: ${data1.partno}
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -502,6 +507,7 @@ document.querySelector(".image").style.display = "flex";
                                        AddDisplay(Add);
                                           document.getElementById('GetPrice').value = Math.round( (data1.price * rPRICE));
                                           GetZeroValue();
+                                          document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s1000';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;

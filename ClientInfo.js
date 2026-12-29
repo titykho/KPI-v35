@@ -15,12 +15,15 @@ function CreateClient1(no){
         document.getElementById("CContact").value =''; 
         document.getElementById("CDeliver").value =''; 
         document.getElementById("CTerms").value ='';  
+        document.getElementById("CReceipt").value ='';  
     }
     document.querySelector(".Client0").style.display="none"
     document.querySelector(".Client11").style.display="block"
 }
 function RemoveLocal(){
   localStorage.removeItem("Invoice");
+  localStorage.removeItem("Client");
+   localStorage.removeItem("Client");
   alert("detele data local Storage...")
 }
 function ClientBack() {
@@ -48,7 +51,8 @@ function filesaveObj(){
               "Address":document.getElementById("CAddr").value,
               "Contact":document.getElementById("CContact").value,
               "Deliver":document.getElementById("CDeliver").value,
-              "Terms":document.getElementById("CTerms").value
+              "Terms":document.getElementById("CTerms").value,
+              "Receipt":document.getElementById("CReceipt").value
               }];
               //  client.push(user)
               // console.log("user  ",user)
@@ -70,6 +74,7 @@ function filesaveObj(){
               user[SearchCode].Contact = document.getElementById("CContact").value;
               user[SearchCode].Deliver = document.getElementById("CDeliver").value;
               user[SearchCode].Terms = document.getElementById("CTerms").value;
+              user[SearchCode].Receipt = document.getElementById("CReceipt").value;
               localStorage.setItem("Client",JSON.stringify(user));
           }else{
              let xcode ='0000'+String(user.length);            
@@ -79,7 +84,8 @@ function filesaveObj(){
                   "Address":document.getElementById("CAddr").value,
                   "Contact":document.getElementById("CContact").value,
                   "Deliver":document.getElementById("CDeliver").value,
-                  "Terms":document.getElementById("CTerms").value};
+                  "Terms":document.getElementById("CTerms").value,
+                  "Receipt": document.getElementById("CReceipt").value};
             //  alert("new customer  ")
              user.push(client);
              localStorage.setItem("Client",JSON.stringify(user));
@@ -138,7 +144,7 @@ function filesaveObj(){
     } 
 
 
-let GetCustomer, GetName, GetAddress,GetContact, GetDeliver, GetTerms = ''; 
+let GetCustomer, GetName, GetAddress,GetContact, GetDeliver, GetTerms, GetReceipt = ''; 
 let GetPrice;
 let MyOrder=[];
 
@@ -146,6 +152,7 @@ function ViewTransaction(SO){
      if(SO === 'SO'){
           Transaction="Invoice";
           ViewTransRecord('');
+
      }else {
         Transaction="PullOut";
         ViewTransRecord('');
@@ -155,6 +162,7 @@ function ViewTransaction(SO){
 
 function ViewTransRecord(Slook){ 
     document.querySelector(".TransactionTable1").style.display="block";
+    // document.getElementById("ChooseCustomerOrder").style.display="none";
     document.querySelector(".Client0").style.display="none"
     const Trans = JSON.parse(localStorage.getItem(Transaction));
     const tableBody2 = document.querySelector("#TransactionTable3 tbody");
@@ -184,7 +192,8 @@ function ViewTransRecord(Slook){
                             document.getElementById("CustomerPO").innerHTML= Transaction+" : "+data1.invoice;
                             document.querySelector(".TransactionTable1").style.display="none";
                             document.querySelector(".CustomerOrderTable1").style.display = "block";
-                            document.getElementById("CustomerOrder").style.display="block"
+                            document.getElementById("CustomerOrder").style.display="block";
+                            document.getElementById("ChooseCustomerOrder").style.display="none";
                             Add = true;
                             AddDisplay(Add);
                             viewCustomerOrder('')
@@ -247,6 +256,7 @@ function ViewChooseCustomer(Slook){
                                 GetContact = data1.Contact;
                                 GetDeliver = data1.Deliver; 
                                 GetTerms = data1.Terms; 
+                                GetReceipt = data1.Receipt; 
                                 MyOrder=[{
                                     "date": new Date(),
                                     "Customer" : data1.Customer,
@@ -256,6 +266,7 @@ function ViewChooseCustomer(Slook){
                                     "Contact" : data1.Contact,
                                     "Deliver" : data1.Deliver, 
                                     "Terms" : data1.Terms,
+                                    "Receipt" : data1.Receipt,
                                     "Amount" :0,
                                     "ListItem":[]                                    
                                 }]
@@ -310,17 +321,17 @@ function viewCustomerOrder(){
                         <tr>
                             <td>${data1.Partno}</td>
                             <td>${data1.Desrip}</td>
-                            <td>${data1.Price}</td>
+                            <td>${con_price(data1.Price)}</td>
                             <td>${data1.Qty}</td>
                             <td>${data1.Disc1}</td>
                             <td>${data1.Disc2}</td>
-                            <td>${data1.Amt}</td>
+                            <td>${con_price(data1.Amt)}</td>
                         </tr>
                         `;
                             row.addEventListener("click", function() {
                                 console.log("index " ,index)
                                 
-                            document.getElementById('Dis-part').innerText = "Part no : "+data1.Partno; 
+                            document.getElementById('Dis-part').innerText =data1.Partno; 
                             document.getElementById('Myidx').value = index; 
                             document.getElementById('EditQty').value = data1.Qty;
                             document.getElementById('EditPrice').value= data1.Price;
@@ -436,23 +447,18 @@ function AddMyOrder(check){
 function saveCustomerOrder(){
     const vcust = document.getElementById("ChoosePickCustomer").innerText;
     console.log("databaste  ",MyOrder)
-    if(vcust !=='Customer'){
-            // console.log("order save ", MyOrder)
-            
+    if(MyOrder.length===0)
+        alert (" no record")
+    // console.log("databaste item list  ",MyOrder[0].ListItem.length)
+    if(vcust !=='Customer' && MyOrder.length !== 0 && MyOrder[0].ListItem.length !==0 ){
+       
         const InvoiceData = JSON.parse(localStorage.getItem(Transaction));
-
             if(InvoiceData === null) {
                     alert("transaction first invoice Save..")
                     localStorage.setItem(Transaction,JSON.stringify(MyOrder));
             }else {
-                // console.log("MAsted ", InvoiceData)
-                // console.log("temp ", MyOrder)
-                const userid = InvoiceData.findIndex(u => u.invoice === MyOrder[0].invoice)
-                // console.log("index ", userid)
-                
+                const userid = InvoiceData.findIndex(u => u.invoice === MyOrder[0].invoice)                
                 if(userid !== -1){
-                    // alert ("true")
-                    // console.log(" index ",`${userid}   ${InvoiceData[userid].invoice}   ${MyOrder[0].invoice}` )
                     InvoiceData.splice(userid,1);
                     InvoiceData.push(MyOrder[0])
                     alert("Transaction Save.. Edited Record")
@@ -467,7 +473,7 @@ function saveCustomerOrder(){
                 
             }      
     } else
-        alert ("Customer Not Entered Transaction Not Save..")
+        alert ("Customer & Item Not Entered. No Save..")
 }
 
 function PrintCustomerOrder(){
@@ -479,15 +485,16 @@ function PrintCustomerOrder(){
 
 //    print data PSalesman PDate PAddress PDeliver PName
     document.getElementById("PntTransactionHead").innerText = Transaction;
-    document.getElementById("PntTransaction").innerText = Transaction+" : "+  MyOrder[0].invoice;
+    document.getElementById("PntTransaction").innerText = "No.  "+  MyOrder[0].invoice;
     document.getElementById("PAddress").innerText= "Address : "+ toTitleCase(MyOrder[0].Address);
     document.getElementById("PDate").innerText= "Date : "+ new Date(MyOrder[0].date).toDateString();
-    document.getElementById("PDeliver").innerText= "Deliver To : "+ MyOrder[0].Deliver
+    document.getElementById("PDeliver").innerText= "Deliver To : "+ toTitleCase(MyOrder[0].Deliver)
     document.getElementById("PTerms").innerText= "Terms : "+ MyOrder[0].Terms +" Days"
     document.getElementById("PCustomer").innerText= "Customer : "+ toTitleCase(MyOrder[0].Customer)
     document.getElementById("PSalesman").innerText= "SalesMan : " +toTitleCase(SalesMan);
     document.getElementById("PName").innerText= "Contact Name : " + toTitleCase(MyOrder[0].Name);
     document.getElementById("PContact").innerText= "Contact No# : " +MyOrder[0].Contact;
+    document.getElementById("PReceipt").innerText= "Receipt: " +MyOrder[0].Receipt;
     // PrintTable();
     printorder()
 }
@@ -528,10 +535,10 @@ function  printorder(){
                 <div class="HeadOne">
                     <div class="Ddet" style="width:25vw;">${row.Partno}</div>
                     <div class="Ddet" style="width:15vw;">${row.Brand}</div>
-                    <div class="Ddet" style="width:10vw;text-align:right">${xprice}</div>
+                    <div class="Ddet" style="width:10vw;text-align:right">${con_price(Number(xprice))}</div>
                     <div class="Ddet" style="width:5vw;text-align:center">${row.Qty}</div>
                     <div class="Ddet" style="width:5vw;text-align:center">${xdisc}</div>
-                    <div class="Ddet" style="width:12vw;text-align:right">${xamt}</div>
+                    <div class="Ddet" style="width:12vw;text-align:right">${con_price(Number(xamt))}</div>
                 </div>  
                 <div >
                     <div class="PBdesc">${row.Desrip}</div>

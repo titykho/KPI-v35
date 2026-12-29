@@ -57,11 +57,12 @@
                 </div>
               <div class="PrtArrange">
                     <div id="PDeliver" class="BackColorWhite" style="font-size:clamp(8px, .6em + 1vw, 1rem); width: 60%;">Deliver</div>
-                    <div id="PSalesman" class="BackColorWhite" style="text-align: right;font-size:clamp(8px, .6em + 1vw, 1rem);width: 40%;" >Sales MAn</div>
+                    <div id="PSalesman" class="BackColorWhite" style="text-align: right;font-size:clamp(8px, .6em + 1vw, 1rem);width: 40%;" >SalesMan</div>
               </div>                
               <div class="PrtArrange">
                     <div id="PName" class="BackColorWhite" style="font-size: clamp(8px, .6em + 1vw, 1rem); width: 100%;" >Contact Name</div>
-              </div>      
+                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;font-size:clamp(8px, .6em + 1vw, 1rem);width: 40%;" >Reciept</div>
+                </div>      
                <div class="PrtArrange">
                     <div id="PContact" class="BackColorWhite" style="font-size:clamp(8px, .6em + 1vw, 1rem); width: 100%;">Contact No.</div>
               </div>      
@@ -99,7 +100,7 @@
                 <div class="nav-input">
                     <input type="text" class="nav-input2" id="mysearch" placeholder="Search Item No" oninput="this.value = this.value.toUpperCase()">     
                     <button class = "btnx">
-                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <i class="fa-solid fa-magnifying-glass" onclick ="saveclick()" ></i>
                     </button>   
                 </div>
             
@@ -111,9 +112,9 @@
                             <ul id="trans-list2">
                                 <li onclick="CreateClient()">Create Customer</li>
                                 <li onclick="Order('SO')">Create Order</li>
-                                <li onclick="ViewTransaction('SO')">View Order</li>
+                                <li onclick="ViewTransaction('SO')">--- View Order</li>
                                 <li onclick="Order('PO')">Create Pull Out</li>
-                                <li onclick="ViewTransaction('PO')">View Pull Out</li>
+                                <li onclick="ViewTransaction('PO')"> --- View Pull Out</li>
                                 <li onclick="RemoveLocal()">Temporay detele</li>
                             </ul>
                         </div>
@@ -193,7 +194,14 @@
                                 <div class ="xx1">
                                     <label for="CTerms" class="LabelQty" >Terms </label>
                                     <input type="number" id="CTerms" name="STerms" style="padding: 0px 5px;" value="0" min="0" max="999"> Days
-                                </div>                                                                            
+                                </div>           
+                                <div class ="xx1">
+                                    <label for="CReceipt" class="LabelQty" >Receipt Type </label>
+                                    <select type="number" id="CReceipt" name="SReceipt" style="background-color: white;font-size : clamp(8px, 8px + 2dvw, 2rem);">
+                                        <option class="LabelQty"  value="Invoice">Invoice</option>
+                                        <option class="LabelQty"  value="D.R">Deliver Receipt</option>
+                                    </select>                                 
+                                </div>                                                                   
                                 <div class="xbtn">
                                         <div class="xbtn1" onclick="filesaveObj()">Save</button></div>
                                         <div class="xbtn1" onclick="ClientBack()" >Back</button></div>
@@ -306,6 +314,7 @@
                             <div id="QtyAdd2">
                                 <h1 class="headers">Add Quantity</h1>
                                 <div id="QtyAdd3">
+                                    <div  id="Dis-part1">Paart no</div>
                                     <div class="QtyDetail">
                                         <div class ="xx1">
                                             <label for="GetPrice" class="LabelQty">Price</label>
@@ -338,7 +347,7 @@
                                     </div>
                                 </div>     
                                 <div class="xbtn">
-                                    <div class="xbtn1" onclick="AddMyOrder()"> Order</div>
+                                    <div class="xbtn1" onclick="AddMyOrder()"> Add</div>
                                     <div class="xbtn1">Previous</button></div>
                                     <div class="xbtn1" onclick="QtyBack()" >Back</div>
                                 </div>  
