@@ -48,23 +48,23 @@
                 <div id="PntTransaction">
                 </div>
                 <div class="PrtArrange" >
-                    <div id="PCustomer" class="BackColorWhite" style="width: 60%; font-size: clamp(8px, .6em + 1vw, 1rem);font-weight: 800;">customer</div>
-                    <div id="PDate" class="BackColorWhite" style="text-align: right; width: 40%;font-size:clamp(8px, .55em + 1vw, 1rem);">Date</div>
+                    <div id="PCustomer" class="BackColorWhite" style="width: 60%;font-weight: 800;">customer</div>
+                    <div id="PDate" class="BackColorWhite" style="text-align: right; width: 40%;">Date</div>
                 </div>
                 <div class="PrtArrange" >
-                    <div id="PAddress" class="BackColorWhite" style="width: 100%;; font-size: clamp(8px, .6em + 1vw, 1rem);" >address</div>
-                    <div id="PTerms" class="BackColorWhite" style="text-align: right; width: 35%;font-size: clamp(8px, .6em + 1vw, 1rem);" >terms</div>
+                    <div id="PAddress" class="BackColorWhite" style="width: 100%;" >address</div>
+                    <div id="PTerms" class="BackColorWhite" style="text-align: right; width: 35%;" >terms</div>
                 </div>
               <div class="PrtArrange">
-                    <div id="PDeliver" class="BackColorWhite" style="font-size:clamp(8px, .6em + 1vw, 1rem); width: 60%;">Deliver</div>
-                    <div id="PSalesman" class="BackColorWhite" style="text-align: right;font-size:clamp(8px, .6em + 1vw, 1rem);width: 40%;" >SalesMan</div>
+                    <div id="PDeliver" class="BackColorWhite" style="width: 60%;">Deliver</div>
+                    <div id="PSalesman" class="BackColorWhite" style="text-align: right;width: 40%;" >SalesMan</div>
               </div>                
               <div class="PrtArrange">
-                    <div id="PName" class="BackColorWhite" style="font-size: clamp(8px, .6em + 1vw, 1rem); width: 100%;" >Contact Name</div>
-                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;font-size:clamp(8px, .6em + 1vw, 1rem);width: 40%;" >Reciept</div>
+                    <div id="PName" class="BackColorWhite" style= "width:100%;" >Contact Name</div>
+                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;width: 40%;" >Reciept</div>
                 </div>      
                <div class="PrtArrange">
-                    <div id="PContact" class="BackColorWhite" style="font-size:clamp(8px, .6em + 1vw, 1rem); width: 100%;">Contact No.</div>
+                    <div id="PContact" class="BackColorWhite" style="width: 100%;">Contact No.</div>
               </div>      
               <hr>    
               <div id = "Print-table-body">
@@ -414,9 +414,13 @@
         </div>
         <div id="CustomerOrder" style="display:none ;" > 
                 <nav id="CustomerOrder1">    
-                    <div class="CustomerOrder4"  onclick="ChooseCustomerName()" >
+                    <div class="CustomerOrder4" style="display: none;"   onclick="ChooseCustomerName()" >
                         <p id="CustomerPO" style="background: transparent;">Purchase Order : </p>
                         <p id="ChoosePickCustomer" style="background: transparent;">Customer</p>
+                    </div>
+                    <div class="CustomerOrder4-1" style="display: none;" >
+                        <p id="CustomerPO-1" style="background: transparent;">Purchase Order : </p>
+                        <p id="ChoosePickCustomer-1" style="background: transparent;">Customer</p>
                     </div>
                     <div class="CustomerOrder2">
                         <div class="CustomerOrder3">

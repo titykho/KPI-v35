@@ -152,7 +152,8 @@ function ViewTransaction(SO){
      if(SO === 'SO'){
           Transaction="Invoice";
           ViewTransRecord('');
-
+        document.querySelector(".CustomerOrder4").style.display="none";
+        document.querySelector(".CustomerOrder4-1").style.display="block";
      }else {
         Transaction="PullOut";
         ViewTransRecord('');
@@ -188,6 +189,8 @@ function ViewTransRecord(Slook){
                             
                             MyOrder[0] =Trans[index];
                             console.log(" tranfer file ", MyOrder)
+                            document.getElementById("ChoosePickCustomer-1").innerText = data1.Customer;
+                            document.getElementById("CustomerPO-1").innerHTML= Transaction+" : "+data1.invoice;
                             document.getElementById("ChoosePickCustomer").innerText = data1.Customer;
                             document.getElementById("CustomerPO").innerHTML= Transaction+" : "+data1.invoice;
                             document.querySelector(".TransactionTable1").style.display="none";
@@ -271,8 +274,11 @@ function ViewChooseCustomer(Slook){
                                     "ListItem":[]                                    
                                 }]
                                 // console.log("cutomer ", MyOrder)
-
-                               document.querySelector(".CustomerTable1").style.display="none";                                 
+                            document.querySelector(".CustomerTable1").style.display="none";   
+                            document.getElementById("ChoosePickCustomer-1").innerText = data1.Customer;
+                            document.getElementById("CustomerPO-1").innerHTML= Transaction+" : "+data1.invoice; 
+                            document.querySelector(".CustomerOrder4").style.display = "none";    
+                            document.querySelector(".CustomerOrder4-1").style.display = "block";                           
                             });
                         tableBody2.appendChild(row);     
                     }
@@ -296,12 +302,13 @@ function ViewChooseCustomer(Slook){
 
 
 function ChooseCustomerName(){
-        // alert("CHoose Customer")
 
+       
          ViewChooseCustomer('');
         // console.log(" Client "+ ` ${GetCustomer} ${GetName} ${GetAddress} ${GetContact} ${GetDeliver} ${GetTerms}`)
         Add = true;
         AddDisplay(Add);
+        // document.querySelector(".CustomerOrder4").style.display = "none";
     }
 
 function viewCustomerOrder(){
@@ -385,6 +392,8 @@ function Order(SO){
         Transaction="Invoice";
         AddDisplayCustomer(true)
         document.getElementById("ChooseCustomerOrder").style.display="none";
+        document.querySelector(".CustomerOrder4").style.display="block";
+        document.querySelector(".CustomerOrder4-1").style.display="none";
     }else{
         Transaction="PullOut";
         AddDisplayCustomer(true)
@@ -508,8 +517,8 @@ function  printorder(){
                         <div class="Ddet" style="width:15vw;">Brand</div>
                         <div class="Ddet" style="width:10vw;text-align:right">Price</div>
                         <div class="Ddet" style="width:5vw;text-align:center">Qty</div>
-                        <div class="Ddet" style="width:5vw;text-align:center">Disc1</div>
-                        <div class="Ddet" style="width:12vw; text-align:right">Amount</div>
+                        <div class="Ddet" style="width:4vw;text-align:center">Disc1</div>
+                        <div class="Ddet" style="width:15vw; text-align:right">Amount</div>
                     </div>`     
     MyOrder[0].ListItem.forEach(row => {
         let xprice = row.Price.toFixed(2);
@@ -528,7 +537,7 @@ function  printorder(){
                 xdisc = String(Number(xdisc1) +"/" + Number(xdisc2)); 
                  break;                                                          
             }
-           console.log("discount  "+ xdisc)            
+                 
 
           tablerow += `
             <div class="Header">
@@ -536,8 +545,8 @@ function  printorder(){
                     <div class="Ddet" style="width:25vw;">${row.Partno}</div>
                     <div class="Ddet" style="width:15vw;">${row.Brand}</div>
                     <div class="Ddet" style="width:10vw;text-align:right">${con_price(Number(xprice))}</div>
-                    <div class="Ddet" style="width:5vw;text-align:center">${row.Qty}</div>
-                    <div class="Ddet" style="width:5vw;text-align:center">${xdisc}</div>
+                    <div class="Ddet" style="width:4vw;text-align:center">${row.Qty}</div>
+                    <div class="Ddet" style="width:4vw;text-align:center">${xdisc}</div>
                     <div class="Ddet" style="width:12vw;text-align:right">${con_price(Number(xamt))}</div>
                 </div>  
                 <div >

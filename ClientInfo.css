@@ -206,6 +206,7 @@
 }
 .Ddet{
    background-color: transparent;
+   font-size: clamp(8px, .5em + 1vw, 1.5rem);
 }
 
 #QtyEdit{
@@ -219,7 +220,7 @@ z-index: 999;
     justify-content: center;
     align-items: center;
 }  
-.CustomerOrder4{
+.CustomerOrder4, .CustomerOrder4-1{
     padding: 5px 5px;
     background: rgb(0, 0, 0);
     justify-content: center;
@@ -339,6 +340,7 @@ z-index: 999;
 
 .BackColorWhite{
     background-color: white;
+    font-size: clamp(8px, .6em + 1vw, 1.5rem);
 }
  #PrintArea{
     box-sizing: border-box;
