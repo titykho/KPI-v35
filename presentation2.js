@@ -322,8 +322,8 @@ document.querySelector(".image").style.display = "flex";
                         // row.dataset.index = index;  
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
-                        <p>PART NO: ${data1.partno}
+                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">PART NO: ${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {  
@@ -335,7 +335,7 @@ document.querySelector(".image").style.display = "flex";
                                           GetZeroValue();
                                           document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s800';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s400';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},    SRP : ${nsrp}`;
@@ -410,8 +410,8 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index; 
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
-                        <p>PART NO: ${data1.partno}
+                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">PART NO: ${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {
@@ -424,7 +424,7 @@ document.querySelector(".image").style.display = "flex";
                                           GetZeroValue();
                                           document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s800';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s400';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},   SRP : ${nsrp}`; 
@@ -497,8 +497,8 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index;
                         row.style.borderColor=`${data1.active ? "black":"red"}`; 
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
-                        <p>PART NO: ${data1.partno}
+                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">PART NO: ${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
                         row.addEventListener("click", function() {
@@ -510,7 +510,7 @@ document.querySelector(".image").style.display = "flex";
                                           GetZeroValue();
                                           document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
-                                          document.getElementById("photoimg").src = data1.photo+'&sz=s800';
+                                          document.getElementById("photoimg").src = data1.photo+'&sz=s400';
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
                                           document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;
                                           document.getElementById('p2').innerText= `PRICE : ${xprice},     SRP : ${nsrp}`;

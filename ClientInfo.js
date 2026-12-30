@@ -476,7 +476,7 @@ function AddMyOrder(check){
     viewCustomerOrder();
 }   
 
-function saveCustomerOrder(){
+function saveCustomerOrder(number){
     const vcust = document.getElementById("ChoosePickCustomer").innerText;
     // console.log("databaste  ",MyOrder)
     if(MyOrder.length===0)
@@ -486,19 +486,22 @@ function saveCustomerOrder(){
        
         const InvoiceData = JSON.parse(localStorage.getItem(Transaction));
             if(InvoiceData === null) {
-                    alert("transaction first invoice Save..")
+                    if(number===1)
+                        alert("transaction first invoice Save..")
                     localStorage.setItem(Transaction,JSON.stringify(MyOrder));
             }else {
                 const userid = InvoiceData.findIndex(u => u.invoice === MyOrder[0].invoice)                
                 if(userid !== -1){
                     InvoiceData.splice(userid,1);
                     InvoiceData.push(MyOrder[0])
-                    alert("Transaction Save.. Edited Record")
+                    if(number===1)
+                        alert("Transaction Save.. Edited Record")
                     // console.log("SAve master ", InvoiceData)
                     localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
                 }else {
                     InvoiceData.push(MyOrder[0])
-                    alert("Transaction Save.. New Record")
+                    if(number===1)
+                        alert("Transaction Save.. New Record")
                     // console.log("SAve master ", InvoiceData)
                     localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
                 }
@@ -584,39 +587,16 @@ function  printorder(){
         `;
       tableBodyx.innerHTML = tablerow;
     });
-    tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>
-                <div style="background-color:white; font-size:  clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
-    tableBodyx.innerHTML = tablerow;
-
+    if(MyOrder[0].Note.length!== 0){
+        tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>
+                    <div style="background-color:lightyellowgreen; font-size:  clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
+        tableBodyx.innerHTML = tablerow;
+    }
+    saveCustomerOrder(0);
 }
+    
 
-
-// function printorder(){
-//         const tableBody2 = document.querySelector("#Print-table-body tbody");
-//         tableBody2.innerHTML = "";
-//         MyOrder[0].ListItem.forEach((data1, index) => {             
-//                         const row = document.createElement("tr");
-//                         row.dataset.index = index; 
-//                         let reprice = con_price(data1.Price);
-//                         let reamt = con_price(data1.Amt);
-//                         row.innerHTML = `
-//                         <tr>
-//                             <td>${data1.Partno}</td>
-//                             <td>${data1.Brand}</td>
-//                             <td>${data1.Desrip}</td>
-//                             <td>${reprice}</td>
-//                             <td>${data1.Qty}</td>
-//                             <td>${data1.Disc1}</td>
-//                             <td>${data1.Disc2}</td>
-//                             <td>${reamt}</td>
-//                         </tr>`;       
-//                         //  row.addEventListener("click", function() {  
-                    
-//                         //      });
-//                         tableBody2.appendChild(row);     
-//               }) 
-//     }       
-
+   
 
 
 
@@ -626,6 +606,7 @@ function toTitleCase(str) {
     .split(' ')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
+    
 }
 
 function PrintAreaBack(){
@@ -640,7 +621,7 @@ function PrintAreaBack(){
     const titleCased = val.replace(/(^|\s)[a-z]/g, (ch) => ch.toUpperCase()); // "Hello World"
     input.value = val.charAt(0).toUpperCase() + val.slice(1);
     document.getElementById("MyNote").value=titleCased;
-    MyOrder[0].note=titleCased;
+    MyOrder[0].Note=titleCased;
     // console.log("Note ",titleCased)
   });
 

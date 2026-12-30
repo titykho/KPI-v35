@@ -347,7 +347,7 @@ z-index: 999;
 
 .BackColorWhite{
     background-color: white;
-    font-size: clamp(8px, .6em + 1vw, 1.5rem);
+    font-size: clamp(8px, .4em + 1vw, 2rem);
 }
  #PrintArea{
     box-sizing: border-box;

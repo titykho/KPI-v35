@@ -48,7 +48,7 @@
                 <div id="PntTransaction">
                 </div>
                 <div class="PrtArrange" >
-                    <div id="PCustomer" class="BackColorWhite" style="width: 60%;font-weight: 800;">customer</div>
+                    <div id="PCustomer" class="BackColorWhite" style="width: 60%;font-weight: 800;font-size: clamp(8px, .6em + 1vw, 2rem);">customer</div>
                     <div id="PDate" class="BackColorWhite" style="text-align: right; width: 40%;">Date</div>
                 </div>
                 <div class="PrtArrange" >
@@ -437,7 +437,7 @@
                 <nav id="CustomerOrder1">    
                     <div class="CustomerOrder4" style="display: none;"   onclick="ChooseCustomerName()" >
                         <p id="CustomerPO" style="background: transparent;">Transaction Numer : </p>
-                        <p id="ChoosePickCustomer" style="background: transparent;  font-weight: 700;font-size: clamp(10px, .7rem + 1vw, 1rem);">Click to Pick Customer</p>
+                        <p id="ChoosePickCustomer" style="background: transparent;  font-weight: 700;font-size: clamp(10px, .7rem + 1vw, 1rem);">Click Customer</p>
                     </div>
                     <div class="CustomerOrder4-1" style="display: none; background-color: rgb(151, 245, 68);color: black;" >
                         <p id="CustomerPO-1" style="background: transparent; font-weight: 700;">Purchase Order : </p>
@@ -452,7 +452,7 @@
                             <img src="./print.png" class ="CustomerOrder5" onclick="PrintCustomerOrder()">                        
                         </div>
                         <div class="CustomerOrder3">
-                            <img src="./save.png" class ="CustomerOrder5" onclick="saveCustomerOrder()">                      
+                            <img src="./save.png" class ="CustomerOrder5" onclick="saveCustomerOrder(1)">                      
                         </div>
                         <div class="CustomerOrder3">
                             <img src="./exit.png" class ="CustomerOrder5" onclick="InvoiceExit()">                      
