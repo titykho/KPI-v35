@@ -199,7 +199,7 @@
 .PBdesc{
     display: flex;
     flex-direction: row;
-    background-color: rgb(236, 230, 230);
+    background-color: rgba(242, 241, 241, 0.813);
     font-size:clamp(8px, .4em + 1vw, 1rem);
     padding-left: 2%;
     /* font-size: 10px; */
@@ -292,25 +292,31 @@ z-index: 999;
     padding: 5px 10px; 
     margin: 5px 20px; 
     cursor: pointer; 
-    margin-left: auto;
+    /* margin-left: auto; */
     background-color: aliceblue;
     border-radius: 10px;
     border: 1px solid #050505;
+    /* font-size:  clamp(8px, .6em + 1vw, 1.5rem); */
 }
 
 #TableOrderCaption, #TableOrderCaption2{
     background-color: transparent;
     display: inline;
+     /* font-size:  clamp(8px, .7em + 1vw, 1.5rem); */
 }
 
 .CustomerOrderTable1-2:hover{
     background-color: black;
     color : white;
+    /* width: 30px; */
+    
 }
 .CustomerOrderTable1-2-1{
     margin-left: 5%;
     background-color: transparent;
     color : rgb(4, 4, 4);
+    width: 30vw;
+    font-size:  clamp(8px, .6em + 1vw, 1.5rem);
 }
 
 .CustomerOrderTable1-1{
@@ -319,9 +325,10 @@ z-index: 999;
     width: 100%; 
     height: 6%;
     /* padding: 5px 10px; */
+    flex-direction: row;
     background-color: #7af218;
     display:flex;
-    justify-content:space-between;
+    justify-content:space-around;
     align-items: center;
     font-size: clamp(8px, 10px + 1vw, 1.5rem);
 }
@@ -393,4 +400,7 @@ z-index: 999;
 #Dis-part, #Dis-part1{
     text-align:center;
     font-size:clamp(8px, 1rem + 1vw, 2rem);
+}
+input[type="number"] {
+  text-align: center;
 }

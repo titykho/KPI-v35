@@ -52,16 +52,16 @@
                     <div id="PDate" class="BackColorWhite" style="text-align: right; width: 40%;">Date</div>
                 </div>
                 <div class="PrtArrange" >
-                    <div id="PAddress" class="BackColorWhite" style="width: 100%;" >address</div>
-                    <div id="PTerms" class="BackColorWhite" style="text-align: right; width: 35%;" >terms</div>
+                    <div id="PAddress" class="BackColorWhite" style="width: 60%;" >address</div>
+                    <div id="PTerms" class="BackColorWhite" style="text-align: right; width: 40%;" >terms</div>
                 </div>
               <div class="PrtArrange">
                     <div id="PDeliver" class="BackColorWhite" style="width: 60%;">Deliver</div>
                     <div id="PSalesman" class="BackColorWhite" style="text-align: right;width: 40%;" >SalesMan</div>
               </div>                
               <div class="PrtArrange">
-                    <div id="PName" class="BackColorWhite" style= "width:100%;" >Contact Name</div>
-                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;width: 40%;" >Reciept</div>
+                    <div id="PName" class="BackColorWhite" style= "width:60%;" >Contact Name</div>
+                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;width: 40%;" ></div>
                 </div>      
                <div class="PrtArrange">
                     <div id="PContact" class="BackColorWhite" style="width: 100%;">Contact No.</div>
@@ -98,7 +98,7 @@
     <div class ="p-box-m">
             <div class="navbar-1">
                 <div class="nav-input">
-                    <input type="text" class="nav-input2" id="mysearch" placeholder="Search Item No" oninput="this.value = this.value.toUpperCase()">     
+                    <input type="text" class="nav-input2" id="mysearch" placeholder="Search Part No" oninput="this.value = this.value.toUpperCase()">     
                     <button class = "btnx">
                         <i class="fa-solid fa-magnifying-glass" onclick ="saveclick()" ></i>
                     </button>   
@@ -115,7 +115,7 @@
                                 <li onclick="ViewTransaction('SO')">--- View Order</li>
                                 <li onclick="Order('PO')">Create Pull Out</li>
                                 <li onclick="ViewTransaction('PO')"> --- View Pull Out</li>
-                                <li onclick="RemoveLocal()">Temporay detele</li>
+                                <li onclick="WarningMessage()">Temporay delete</li>
                             </ul>
                         </div>
                     </div>  
@@ -150,7 +150,18 @@
                 </div>
             </div>
     <!-- <div id="Customer"></div> -->
+<!-- <div id="warning </div> -->
+                  <div class="Client0" style="display: none;">
+                        <div class="Client01"> 
+                            <h1 class="headers">Warning....  Erase all Your DataBases</h1>
+                            <div class="Client02">
+                                <button onclick="RemoveLocal()" class="Client03">Delete </button>
+                                <button onclick="NoDelete()" class="Client03">Back</button>
+                            </div>
+                        </div>
+                    </div>
 
+<!-- <div id="warning </div> -->
     <!-- ***********************  client  Entry *****************                     -->
                     <div class="Client0" style="display: none;">
                         <div class="Client01"> 
@@ -161,6 +172,7 @@
                             </div>
                         </div>
                     </div>
+
                     <div class="Client11" style="display: none;">
                         <div class ="Client">
                             <div class ="Client2">
@@ -263,7 +275,12 @@
                                 <div class ="CustomerOrderTable1-2-1">
                                     <h3 id="TableOrderCaption">Amount : </h3> <h3 id="TableOrderCaption2"> 0.00</h3>
                                  </div>
-                                <div class ="CustomerOrderTable1-2" onclick="ExitCustomerOrder()" > Back</div>
+                                 <div style="width: 40vw;">
+                                    <input type="text" placeholder="Add Note" id="MyNote" name="SNote" style="width: 40vw;">
+                                 </div>
+                                <div style="font-size:  clamp(8px, .6em + 1vw, 1.5rem);" class ="CustomerOrderTable1-2" onclick="ExitCustomerOrder()">
+                                    Back
+                                </div>
                             </div>                             
                             <div class ="CustomerOrderTable2">   
                                 <table id="CustomerOrderTable3">
@@ -309,16 +326,20 @@
                         <div class="center-Btn">
                             <button class="close-btn" onclick="closeCustomAlert()">CLOSE</button>
                         </div>
+                        
+                         <!-- end aler box photo -->
+                    </div>  
+                           <!-- end aler box photo -->
 
                         <div id="QtyAdd" style="display: none;" >
                             <div id="QtyAdd2">
-                                <h1 class="headers">Add Quantity</h1>
+                                <h1 class="headers" >Add Quantity</h1>
                                 <div id="QtyAdd3">
                                     <div  id="Dis-part1">Paart no</div>
                                     <div class="QtyDetail">
                                         <div class ="xx1">
                                             <label for="GetPrice" class="LabelQty">Price</label>
-                                            <input type="number" class="LabelQty" id="GetPrice" min="0" max="100000" required placeholder="Price">
+                                            <input type="number" class="LabelQty" id="GetPrice" min="0" max="100000" required placeholder="0.00">
                                         </div>
                                         <div class ="xx1">
                                             <label for="GetQty" class="LabelQty">Qty</label>
@@ -353,10 +374,10 @@
                                 </div>  
                                      
                             </div>
-                         </div> 
-
-
+                        </div> 
+                        <!-- end aler box photo -->
                     </div>
+                         <!-- end aler box photo -->
                 </div> 
             </div>  
         </div> 
@@ -415,12 +436,12 @@
         <div id="CustomerOrder" style="display:none ;" > 
                 <nav id="CustomerOrder1">    
                     <div class="CustomerOrder4" style="display: none;"   onclick="ChooseCustomerName()" >
-                        <p id="CustomerPO" style="background: transparent;">Purchase Order : </p>
-                        <p id="ChoosePickCustomer" style="background: transparent;">Customer</p>
+                        <p id="CustomerPO" style="background: transparent;">Transaction Numer : </p>
+                        <p id="ChoosePickCustomer" style="background: transparent;  font-weight: 700;font-size: clamp(10px, .7rem + 1vw, 1rem);">Click to Pick Customer</p>
                     </div>
-                    <div class="CustomerOrder4-1" style="display: none;" >
-                        <p id="CustomerPO-1" style="background: transparent;">Purchase Order : </p>
-                        <p id="ChoosePickCustomer-1" style="background: transparent;">Customer</p>
+                    <div class="CustomerOrder4-1" style="display: none; background-color: rgb(151, 245, 68);color: black;" >
+                        <p id="CustomerPO-1" style="background: transparent; font-weight: 700;">Purchase Order : </p>
+                        <p id="ChoosePickCustomer-1" style="background: transparent; font-weight: 700;">Customer</p>
                     </div>
                     <div class="CustomerOrder2">
                         <div class="CustomerOrder3">
