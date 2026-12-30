@@ -301,7 +301,7 @@ li{
 
 /* ************ detal item display */
 
-.overlay, #QtyAdd, .Client0 {
+.overlay, #QtyAdd, .Client0, .Wanring0{
     display: none;
     position: fixed;
     top: 0; left: 0; width: 100dvw; height: 100dvh;
@@ -337,7 +337,7 @@ li{
     border-radius: 5px;
     background: #dcdcd2; 
 }
-.alert-box, .Client01 {
+.alert-box, .Client01, .Warning01 {
     font-size: 8px;
     position: absolute;
     top: 50dvh; left: 50dvw;

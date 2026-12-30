@@ -20,7 +20,7 @@
    /* border: 5px solid black; */
 }
 
-.Client02{
+.Client02, .Warning02{
     display: flex;
     justify-content:space-evenly;
     flex-direction: row;

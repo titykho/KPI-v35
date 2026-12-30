@@ -22,16 +22,17 @@ function CreateClient1(no){
 }
 
 function WarningMessage(){
-    document.querySelector(".Client0").style.display="Block"
+    document.querySelector(".Warning0").style.display="Block"
 }
 function NoDelete(){
-    document.querySelector(".Client0").style.display="none"
+    document.querySelector(".Warning0").style.display="none"
 }
 function RemoveLocal(){
-    localStorage.removeItem("Invoice");
-    localStorage.removeItem("Client");
-    localStorage.removeItem("PullOut");
+    // localStorage.removeItem("Invoice");
+    // localStorage.removeItem("Client");
+    // localStorage.removeItem("PullOut");
   alert("detele data local Storage...")
+  document.querySelector(".Warning0").style.display="none"
 }
 function ClientBack() {
     document.querySelector(".Client11").style.display="none";
