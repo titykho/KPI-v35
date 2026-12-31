@@ -301,12 +301,20 @@ li{
 
 /* ************ detal item display */
 
+.Message0, .PrevRecord0{
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100dvw; height: 100dvh;
+    background-color: rgba(213, 214, 212, 0.532);
+    z-index: 701;   
+}
+
 .overlay, #QtyAdd, .Client0, .Wanring0{
     display: none;
     position: fixed;
     top: 0; left: 0; width: 100dvw; height: 100dvh;
     background-color: rgba(213, 214, 212, 0.532);
-    z-index: 900;
+    z-index: 700;
 }
         /* Custom styled alert box */
 
@@ -337,7 +345,26 @@ li{
     border-radius: 5px;
     background: #dcdcd2; 
 }
-.alert-box, .Client01, .Warning01 {
+
+.PrevRecord1{
+    font-size: 16px;
+    position: absolute;
+    top: 30dvh; left: 50dvw;
+    transform: translate(-50%, -50%);
+    color: rgb(0, 0, 0);
+    padding: 3px;
+    border-radius: 8px;
+    text-align: center;
+    width: 90%;
+    height: 70dvh;
+    max-height: max-content;
+    background: rgb(204, 201, 201); 
+    overflow: auto;
+    border: 3px solid rgba(129, 190, 234, 0.865);
+    box-shadow: 10px 10px 15px 2px ;
+}
+
+.alert-box, .Client01, .Warning01, .Message01 {
     font-size: 8px;
     position: absolute;
     top: 50dvh; left: 50dvw;

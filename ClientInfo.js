@@ -153,7 +153,7 @@ function filesaveObj(){
     } 
 
 
-let GetCustomer, GetName, GetAddress,GetContact, GetDeliver, GetTerms,GetNote, GetReceipt = ''; 
+let GetCustomer, GetName,GetCode, GetAddress,GetContact, GetDeliver, GetTerms,GetNote, GetReceipt = ''; 
 let GetPrice;
 let MyOrder=[];
 
@@ -201,7 +201,8 @@ function ViewTransRecord(Slook){
                         row.addEventListener("click", function() {
                             
                             MyOrder[0] =Trans[index];
-                             MyOrder[0].Note =data1.Note;
+                            MyOrder[0].Note =data1.Note;
+                            MyOrder[0].Code = data1.Code
                             // console.log(" tranfer file ", MyOrder)
                             document.getElementById("MyNote").value= data1.Note;
                             document.getElementById("ChoosePickCustomer-1").innerText = toTitleCase(data1.Customer);
@@ -271,6 +272,7 @@ function ViewChooseCustomer(Slook){
                                 document.getElementById("CustomerPO").innerHTML= Transaction+" : "+GetInvoice;
                                 GetCustomer = data1.Customer;
                                 GetName = data1.Name;
+                                // GetCode = data1.Code;
                                 // document.getElementById("CCode").value = data1.Code;
                                 GetAddress = data1.Address;
                                 GetContact = data1.Contact;
@@ -289,6 +291,7 @@ function ViewChooseCustomer(Slook){
                                     "Terms" : data1.Terms,
                                     "Receipt" : data1.Receipt,
                                     "Amount" :0,
+                                    "Code":data1.Code,
                                     "ListItem":[]                                    
                                 }]
                             // console.log("cutomer ", MyOrder)
@@ -484,7 +487,7 @@ function saveCustomerOrder(ch){
     // console.log("databaste  ",MyOrder)
     if(MyOrder.length===0)
         alert (" no record")
-    // console.log("databaste item list  ",MyOrder[0].ListItem.length)
+    // console.log("databaste item list  ",MyOrder[0])
     if(vcust !=='Customer' && MyOrder.length !== 0 && MyOrder[0].ListItem.length !==0 ){
        
         const InvoiceData = JSON.parse(localStorage.getItem(Transaction));
@@ -594,7 +597,7 @@ function  printorder(){
     });
         tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>`
         tableBodyx.innerHTML = tablerow;
-     if(MyOrder[0].Note.length!== 0){   
+     if(MyOrder[0].Note.length !== 0){   
         tablerow +=` <div style="background-color:white;margin:0;border:1px solid white; font-size: clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
         tableBodyx.innerHTML = tablerow;
         // alert("merun")
@@ -686,4 +689,84 @@ function PrintAreaBack(){
     // console.log("Note ",titleCased)
   });
 
+  function MessageBack(){
+        document.querySelector(".Message0").style.display ="none";
+  }
+ function name(params) {
+   
+ } 
+ function TransBack(){
+    document.querySelector(".PrevRecord0").style.display ="none";
+  }
 
+function PrevPrice(){
+    let MyPreviousPrice=[];
+    let partno = document.getElementById('Dis-part1').innerText;  
+    console.log("Previous Price",partno +' <===', MyPreviousPrice )
+    const PrevRecord = JSON.parse(localStorage.getItem(Transaction));
+    console.log("prev record  " , PrevRecord)
+     PrevRecord.forEach((customer,idx1)=> {
+        if(customer.Code === MyOrder[0].Code){
+            PrevRecord[idx1].ListItem.forEach((xpart, idx2) =>{
+                console.log("Record List items ",idx2)
+                console.log(" search "+ xpart.Partno + '  pick,'+ partno)
+                if(xpart.Partno === partno){ 
+                    MyPreviousPrice.push({
+                            Date:PrevRecord[idx1].date,
+                            TransRec:PrevRecord[idx1].invoice,
+                            Price :xpart.Price,
+                            disc1 : xpart.Disc1,
+                            disc2 : xpart.Disc2})
+                }
+            })
+        }       
+    });
+    console.log(" OLD PRECORD ",MyPreviousPrice)
+    if(MyPreviousPrice.length===0){
+        document.querySelector(".Message0").style.display ="block";
+        document.querySelector("#MessageText").innerText="No Previos price"
+    }else{
+// ************************       
+    document.querySelector("#PreviosTxtRecord").innerText="Previous Price"  
+    document.querySelector(".PrevRecord0").style.display="block";
+    // document.querySelector(".Client0").style.display="none"
+    // const CustomerUser = JSON.parse(localStorage.getItem("Client"));
+    const tableBody2 = document.querySelector("#PrevRecordTable3 tbody");
+    MyPreviousPrice.sort((b,a) => a.Date.localeCompare(b.Date));
+    tableBody2.innerHTML = "";
+    // console.log("tempmem  ",  tempmem[0].data.length);
+      MyPreviousPrice.forEach((data1, index) => {             
+            // if(data1.Customer.toUpperCase().includes(Slook)){
+                        const row = document.createElement("tr");
+                        row.dataset.index = index; // Store array index on the row
+                        const ddate = new Date(data1.Date).toLocaleDateString();
+                        row.innerHTML = `
+                        <tr>
+                        <td>${ddate}</td>
+                        <td>${data1.TransRec}</td>
+                        <td>${con_price(data1.Price)}</td>
+                        <td>${data1.disc1}</td>
+                        <td>${data1.disc2}</td>
+                        `;
+                        row.addEventListener("click", function() {
+                            // alert('cloc');
+                                document.getElementById('GetPrice').value =data1.Price;
+                                document.getElementById('Getdisc1').value= data1.disc1;
+                                document.getElementById('Getdisc2').value= data1.disc2;
+                                const Qty = document.getElementById('GetQty').value;
+                                const nprice1 = (data1.Price -(data1.Price * (data1.disc1/100)));
+                                const nprice2  = (nprice1 - (nprice1 * (data1.disc2/100)));
+                                const tamt = (nprice2 * Qty)  ;
+
+                                document.getElementById('GetNetPrice').value = nprice2.toFixed(2);;
+                                document.getElementById('GetAmt').value = tamt.toFixed(2);
+                                document.querySelector(".PrevRecord0").style.display="none";                 
+                            });
+                        tableBody2.appendChild(row);     
+                    // }
+              })   
+
+
+// ************************
+    }
+}

@@ -161,6 +161,43 @@
                         </div>
                     </div>
 
+<!-- ******************** Previous record ALert ******************                     -->
+                    <div class="PrevRecord0" style="display: none;">
+                        <div class="PrevRecord1"> 
+                            <h1 class="headers" id="PreviosTxtRecord"></h1>
+                            <div class="PrevRecord2">
+                                <table id="PrevRecordTable3">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Tran.#</th>
+                                                <th>Price</th>
+                                                <th>Disc 1</th>
+                                                <th>Disc 2</th>
+                                                <!-- <th>Type</th> -->
+                                            </tr>
+                                        </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <button onclick="TransBack()"class="Client03">Back</button>
+                        </div>
+                    </div>
+
+
+ <!-- ******************** End Previous record ALert ******************                     -->
+<!-- ******************** MEssage ALert ******************                     -->
+                    <div class="Message0" style="display: none;">
+                        <div class="Message01"> 
+                            <h1 class="headers" id="MessageText"></h1>
+                            <div class="Message02">
+                                <!-- <button class="Client03">Create</button> -->
+                                <button class="Client03" onclick="MessageBack()">Continue</button>
+                            </div>
+                        </div>
+                    </div>
+
+<!-- ******************** End MEssage ALert ******************                     -->
                     <div class="Client11" style="display: none;">
                         <div class ="Client">
                             <div class ="Client2">
@@ -361,10 +398,9 @@
                                 </div>     
                                 <div class="xbtn">
                                     <div class="xbtn1" onclick="AddMyOrder()"> Add</div>
-                                    <div class="xbtn1">Previous</button></div>
+                                    <div class="xbtn1" onclick ="PrevPrice()">Previous</button></div>
                                     <div class="xbtn1" onclick="QtyBack()" >Back</div>
-                                </div>  
-                                     
+                                </div>   
                             </div>
                         </div> 
                         <!-- end aler box photo -->
