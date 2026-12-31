@@ -391,7 +391,7 @@ li{
 }
 .center-Btn{
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     padding: 4px;
     background-color: rgb(165, 162, 162);
 }

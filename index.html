@@ -8,7 +8,8 @@
     <link rel="stylesheet" href="./ClientInfo.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
     <!-- <script src="https://cdn.jsdelivr.net/npm/dropbox@10.34.0/dist/Dropbox-sdk.min.js"></script> -->
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cloudflare.com"></script>
 </head>
 <body>
 <div>
@@ -61,10 +62,10 @@
               </div>                
               <div class="PrtArrange">
                     <div id="PName" class="BackColorWhite" style= "width:60%;" >Contact Name</div>
-                    <div id="PReceipt" class="BackColorWhite" style="text-align: right;width: 40%;" ></div>
+                    <div id="PContact" class="BackColorWhite" style="text-align: right;width: 50%;" ></div>
                 </div>      
                <div class="PrtArrange">
-                    <div id="PContact" class="BackColorWhite" style="width: 100%;">Contact No.</div>
+                    <!-- <div id="PContact" class="BackColorWhite" style="width: 100%;">Contact No.</div> -->
               </div>      
               <hr>    
               <div id = "Print-table-body">
@@ -74,25 +75,12 @@
                     </div>
                     <div id="HeadTwo"></div>
               </div>
-              <!-- <table id="Print-table-body" >
-                <thead>
-                    <tr>
-                        <th>Part #</th>
-                        <th>Brand</th>
-                        <th>Description</th>
-                        <th>Price</th>
-                        <th>Qty</th>
-                        <th>Disc 1</th>
-                        <th>Disc 2</th>
-                        <th>Amount</th>
-                    </tr>
-                </thead>
-                <tbody></tbody>
-                </table> -->
-
             </div>
         </div>
-        <div id="PrintAreaBack" onclick="PrintAreaBack()">BACK</div>
+        <div id="PrintAreaBack">
+            <div id="PrintAreaBack1" onclick="saveimage()">Print</div>
+            <div id="PrintAreaBack1" onclick="PrintAreaBack()">Back</div>
+        </div>
     </div>
 
     <div class ="p-box-m">
@@ -237,6 +225,7 @@
                                                 <th>Code</th>
                                                 <th>Customer</th>
                                                 <th>Name</th>
+                                                <th>Type</th>
                                                 </tr>
                                             </thead>
                                     <tbody></tbody>
@@ -261,6 +250,7 @@
                                                 <th>Date</th>
                                                 <th>Customer</th>
                                                 <th>Amt</th>
+                                             
                                                 </tr>
                                             </thead>
                                     <tbody></tbody>
@@ -324,7 +314,9 @@
                             <p id="p6"></p>
                         </div>   
                         <div class="center-Btn">
+                             <button id="SavePhotoPrnt" style="display: none;" onclick="SavePhotoItem()" class="close-btn" >SAVE</button>
                             <button class="close-btn" onclick="closeCustomAlert()">CLOSE</button>
+
                         </div>
                         
                          <!-- end aler box photo -->
@@ -447,12 +439,11 @@
                         <div class="CustomerOrder3">
                             <img src="./view.png" class ="CustomerOrder5" onclick="viewCustomerOrder()" >
                         </div>
-                        <div class="CustomerOrder3">
-                             
+                        <div class="CustomerOrder3">  
                             <img src="./print.png" class ="CustomerOrder5" onclick="PrintCustomerOrder()">                        
                         </div>
                         <div class="CustomerOrder3">
-                            <img src="./save.png" class ="CustomerOrder5" onclick="saveCustomerOrder(1)">                      
+                            <img src="./save.png" class ="CustomerOrder5" onclick="saveCustomerOrder(1);">                      
                         </div>
                         <div class="CustomerOrder3">
                             <img src="./exit.png" class ="CustomerOrder5" onclick="InvoiceExit()">                      
@@ -467,5 +458,6 @@
 </body>
 <script src="./presentation2.js"></script> 
 <script src="./ClientInfo.js"></script> 
+
 
 </html>

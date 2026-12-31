@@ -379,18 +379,22 @@ function con_price(nPrice){
 
 function AddDisplay(boolean){
     if(boolean){
-       document.getElementById('myplus').style.display="block";}
-    //    document.getElementById("CustomerOrder").style.display="block"; 
+       document.getElementById('myplus').style.display="block"; 
+    //    document.getElementById("SavePhotoPrnt").style.display="none";
+    }
+
     else {
-      document.getElementById('myplus').style.display="none";}
-    //   document.getElementById("CustomerOrder").style.display="none";
+      document.getElementById('myplus').style.display="none";
+        // document.getElementById("SavePhotoPrnt").style.display="block";
+    }
+
 }
 
 function AddDisplayCustomer(boolean){
     if(boolean){
-       document.getElementById("CustomerOrder").style.display="block"; }
+       document.getElementById("CustomerOrder").style.display="block";  }
     else {
-      document.getElementById("CustomerOrder").style.display="none";}
+      document.getElementById("CustomerOrder").style.display="none";  }
 }
 
 

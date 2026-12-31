@@ -132,6 +132,7 @@ function filesaveObj(){
                         <td>${data1.Code}</td>
                         <td>${data1.Customer}</td>
                         <td>${data1.Name}</td>
+                        <td>${data1.Receipt}</td>
                         `;
                         row.addEventListener("click", function() {
                                 // alert("customer  "+ data1.Code  )
@@ -245,6 +246,7 @@ function ViewChooseCustomer(Slook){
                         <td>${data1.Code}</td>
                         <td>${data1.Customer}</td>
                         <td>${data1.Name}</td>
+                        <td>${data1.Receipt}</td>
                         `;
                         row.addEventListener("click", function() {
                                 // alert("customer  "+ data1.Code  )
@@ -307,6 +309,7 @@ function ViewChooseCustomer(Slook){
         AddDisplay(Add);
         Transaction='';
         MyOrder=[];
+        document.querySelector(".CustomerOrderTable1").style.display = "none";
         document.getElementById("ChoosePickCustomer").innerText='Customer'
         document.getElementById("CustomerOrder").style.display="none"
         document.getElementById("ChooseCustomerOrder").style.display="flex";
@@ -476,7 +479,7 @@ function AddMyOrder(check){
     viewCustomerOrder();
 }   
 
-function saveCustomerOrder(number){
+function saveCustomerOrder(ch){
     const vcust = document.getElementById("ChoosePickCustomer").innerText;
     // console.log("databaste  ",MyOrder)
     if(MyOrder.length===0)
@@ -486,21 +489,22 @@ function saveCustomerOrder(number){
        
         const InvoiceData = JSON.parse(localStorage.getItem(Transaction));
             if(InvoiceData === null) {
-                    if(number===1)
+                  if(ch===1)
                         alert("transaction first invoice Save..")
+                        
                     localStorage.setItem(Transaction,JSON.stringify(MyOrder));
             }else {
                 const userid = InvoiceData.findIndex(u => u.invoice === MyOrder[0].invoice)                
                 if(userid !== -1){
                     InvoiceData.splice(userid,1);
                     InvoiceData.push(MyOrder[0])
-                    if(number===1)
+                    if(ch===1)
                         alert("Transaction Save.. Edited Record")
                     // console.log("SAve master ", InvoiceData)
                     localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
                 }else {
                     InvoiceData.push(MyOrder[0])
-                    if(number===1)
+                    if(ch===1)
                         alert("Transaction Save.. New Record")
                     // console.log("SAve master ", InvoiceData)
                     localStorage.setItem(Transaction,JSON.stringify(InvoiceData));
@@ -513,13 +517,14 @@ function saveCustomerOrder(number){
 
 function PrintCustomerOrder(){
     // alert("get data")
+    document.querySelector(".CustomerOrderTable1").style.display = "none";
     document.getElementById("PrintArea").style.display="block";
     // const printPoNo= document.getElementById("CustomerPO").innerText;
     //  console.log("custoemr",printPoNo);
    
 
 //    print data PSalesman PDate PAddress PDeliver PName
-    document.getElementById("PntTransactionHead").innerText = Transaction;
+    document.getElementById("PntTransactionHead").innerText = MyOrder[0].Receipt;
     document.getElementById("PntTransaction").innerText = "No.  "+  MyOrder[0].invoice;
     document.getElementById("PAddress").innerText= "Address : "+ toTitleCase(MyOrder[0].Address);
     document.getElementById("PDate").innerText= "Date : "+ new Date(MyOrder[0].date).toDateString();
@@ -531,13 +536,13 @@ function PrintCustomerOrder(){
     document.getElementById("PContact").innerText= "Contact No# : " +MyOrder[0].Contact;
 
    
-    if(Transaction !== "PullOut"){
+    // if(Transaction !== "PullOut"){
        
-        document.getElementById("PReceipt").innerText= "Receipt: " +MyOrder[0].Receipt;
-    }
-    else{
-        document.getElementById("PReceipt").innerText='';
-    }
+    //     document.getElementById("PReceipt").innerText= "Receipt: " +MyOrder[0].Receipt;
+    // }
+    // else{
+    //     document.getElementById("PReceipt").innerText='';
+    // }
     printorder()
 }
 
@@ -545,7 +550,7 @@ function  printorder(){
     const tableBodyx = document.querySelector('#Print-table-body');
     tablerow = ''; 
 
-           tablerow +=` <div class="HeadOne">
+           tablerow +=`<div class="HeadOne">
                         <div class="Ddet" style="width:25vw;">Partno</div>
                         <div class="Ddet" style="width:15vw;">Brand</div>
                         <div class="Ddet" style="width:12vw;text-align:right">Price</div>
@@ -587,18 +592,72 @@ function  printorder(){
         `;
       tableBodyx.innerHTML = tablerow;
     });
-    if(MyOrder[0].Note.length!== 0){
-        tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>
-                    <div style="background-color:lightyellowgreen; font-size:  clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
+        tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>`
         tableBodyx.innerHTML = tablerow;
+     if(MyOrder[0].Note.length!== 0){   
+        tablerow +=` <div style="background-color:white;margin:0;border:1px solid white; font-size: clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
+        tableBodyx.innerHTML = tablerow;
+        // alert("merun")
     }
+    // if(MyOrder[0].ListItem.length <= 5){
+         tablerow += `<div id="Space"> </div><div style="background-color:white; border:1px solid white; text-align:Center; font-size:  clamp(8px, .8em + 1vw, 1.5rem);""><br>***** Nothing Follow *****</div>
+            <div id="Space"> </div> <div id="Space"> Thank You</div>`
+        tableBodyx.innerHTML = tablerow;
+    // }
+
+
+
+    // const elements = document.querySelectorAll('#PrintArea2');
+    // const lastElement = elements[elements.length - 1]; 
+    // if (lastElement) {
+    //     const rect = lastElement.getBoundingClientRect();
+    //     const dvhInPixels = window.innerHeight;
+    //     const topInDvh = (rect.top / dvhInPixels) * 100;
+    //     const bottomInDvh = (rect.bottom / dvhInPixels) * 100;
+    //     const totalInDvh = (dvhInPixels / dvhInPixels) * 100;
+    //     if( bottomInDvh > 95)
+    //         alert("Make another Transaction Screen is Full.")
+    // } 
     saveCustomerOrder(0);
+    // saveimage();
 }
     
+ function saveimage(){  
+   const element = document.getElementById('PrintArea2');
 
-   
+    html2canvas(element).then((canvas) => {
+      // Convert the canvas to a PNG data URL
+      const imageURL = canvas.toDataURL('image/jpg');
+
+      // Create a temporary link to trigger the download
+      const link = document.createElement('a');
+      link.href = imageURL;
+      link.download = Transaction+MyOrder[0].invoice+'.jpg';
+      link.click();
+    });
+  };
 
 
+function SavePhotoItem(){  
+    let OrderPartno = document.getElementById('p1').innerText;
+    OrderPartno = OrderPartno.split(" ").slice(3).join(" ");
+    // console.log("part no", OrderPartno )
+
+   const element = document.querySelector('.alert-box');
+        html2canvas(element, {
+            useCORS: true, // Required to render external Google Drive images
+            allowTaint: false
+        }).then((canvas) => {
+            const link = document.createElement("a");
+            link.download = "saved-element.png";
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+        }).catch((error) => {
+            console.error("Failed to capture image:", error);
+        });
+
+
+  };
 
 function toTitleCase(str) {
   return str
@@ -611,6 +670,8 @@ function toTitleCase(str) {
 
 function PrintAreaBack(){
     document.getElementById("PrintArea").style.display="none";
+      document.querySelector(".CustomerOrderTable1").style.display = "block";
+
 }
 
   const input = document.getElementById("MyNote");
