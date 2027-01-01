@@ -3,7 +3,7 @@ let Transaction='';
 function CreateClient(){
     // alert("hello");
     document.querySelector(".Client0").style.display="block"
-    // document.querySelector(".Client").style.display="block"
+    document.querySelector("#ClientDelete").style.display="none"
 }
 function CreateClient1(no){
     // alert("hello");
@@ -14,12 +14,39 @@ function CreateClient1(no){
         document.getElementById("CAddr").value =''; 
         document.getElementById("CContact").value =''; 
         document.getElementById("CDeliver").value =''; 
-        document.getElementById("CTerms").value ='';  
+        document.getElementById("CTerms").value =0;  
         document.getElementById("CReceipt").value ='';  
+    }else{
+       
+        document.querySelector("#ClientDelete").style.display="Block"
     }
     document.querySelector(".Client0").style.display="none"
     document.querySelector(".Client11").style.display="block"
 }
+
+function deleteClient(){
+    const DelCust = JSON.parse(localStorage.getItem("Invoice"));
+    let DelCode = document.getElementById("CCode").value;
+    findIndex = DelCust.findIndex((d) => d.Code === DelCode);
+    console.log("Delete Customer Record  ",findIndex, DelCode);
+    if(findIndex !== -1){
+        alert("Customer Had Transaction Record. Delete Not Allowed..");
+    }else
+        {
+            const DelCustomer = JSON.parse(localStorage.getItem("Client"));
+            console.log("Customer Record  ",DelCustomer);
+            findIndex2 = DelCustomer.findIndex((d) => d.Code === DelCode);
+            if(findIndex2 !== -1){
+                DelCustomer.splice(findIndex2,1);
+                localStorage.setItem("Client",JSON.stringify(DelCustomer));
+                document.getElementById("CSearch").value='';
+                document.querySelector(".Client11").style.display="none";
+                ViewCustomer('');
+            }
+        }
+}
+
+
 
 function WarningMessage(){
     document.querySelector(".Warning0").style.display="Block"
@@ -43,7 +70,46 @@ function ClientBack1() {
     document.getElementById("CSearch").value='';
 }
 
+function BeforeSaveClient(){
+    let CName = document.getElementById("CName").value;
+    if(CName === ''){
+        alert("Customer Name is required");
+        return false; }  
+    let CcontactName = document.getElementById("CcontactName").value;  
+    if(CcontactName === ''){
+        alert("Contact Name is required");
+        return false; }   
+    let CAddr = document.getElementById("CAddr").value;
+    if(CAddr === ''){
+        alert("Address is required");
+        return false; }
+    let CContact = document.getElementById("CContact").value;
+    if(CContact === '' || CContact.length < 11){
+        alert("Enter Correct Contact No ");
+        return false; }
+    let CDeliver = document.getElementById("CDeliver").value;
+    if(CDeliver === ''){
+        alert("Delivery Address is required");
+        return false; }
+    if(CTerms === ''){
+        alert("Terms is required");
+        return false; }
+    let CReceipt = document.getElementById("CReceipt").value;
+    if(CReceipt === ''){
+        alert("Receipt is required");
+        return false; }
+
+    return true;    
+}
+
 function filesaveObj(){
+    const yes = BeforeSaveClient();
+    if (yes){
+        filesaveObj1();
+        }
+}
+
+function filesaveObj1(){
     let nCode, client=[];
     document.getElementById("CSearch").value='';
     // console.log(SName);
@@ -52,7 +118,7 @@ function filesaveObj(){
       // console.log("load user ",user);
       if(user===null){
         //  alert(" not found")
-          nCode ='C-0001'
+          nCode ='C-0000'
               client=[{"Customer":document.getElementById("CName").value,
               "Name":document.getElementById("CcontactName").value,
               "Code":nCode,
@@ -70,6 +136,9 @@ function filesaveObj(){
       else{
           let LCode = document.getElementById("CCode").value
           //  console.log("length ",user.length);
+
+          user.sort((a,b) => a.Code.localeCompare(b.Code));
+        //   console.log("user sort ",user);
            const SearchCode = user.findIndex((d) => d.Code === LCode)
           //  console.log("Search ",SearchCode, LCode);
           //  found items
@@ -85,7 +154,13 @@ function filesaveObj(){
               user[SearchCode].Receipt = document.getElementById("CReceipt").value;
               localStorage.setItem("Client",JSON.stringify(user));
           }else{
-             let xcode ='0000'+String(user.length);            
+             let xcode ='0000';;
+            //  console.log(" data obj ",user);
+             let lastId = user.at(-1)?.Code;
+            //  console.log("last id ", lastId)
+             lastId = Number(lastId.slice(-4))
+             xcode = xcode + String(lastId+1);
+
               client={"Customer":document.getElementById("CName").value,
                   "Name":document.getElementById("CcontactName").value,
                   "Code":'C-'+xcode.slice(-4),
@@ -101,6 +176,7 @@ function filesaveObj(){
           }
       }
   }
+
 
    const tinputField = document.getElementById("TransactionSearch");
         tinputField.addEventListener("input", (event) => {
@@ -119,11 +195,12 @@ function filesaveObj(){
     document.querySelector(".Client0").style.display="none"
     const CustomerUser = JSON.parse(localStorage.getItem("Client"));
     const tableBody2 = document.querySelector("#CustomerTable3 tbody");
-    CustomerUser.sort((a,b) => a.Customer.localeCompare(b.Customer));
-    tableBody2.innerHTML = "";
-    // console.log("tempmem  ",  tempmem[0].data.length);
-      CustomerUser.forEach((data1, index) => {             
-            if(data1.Customer.toUpperCase().includes(Slook)){
+    if(CustomerUser !== null){
+        CustomerUser.sort((a,b) => a.Customer.localeCompare(b.Customer)); 
+        tableBody2.innerHTML = "";
+        // console.log("tempmem  ",  tempmem[0].data.length);
+        CustomerUser.forEach((data1, index) => {             
+                if(data1.Customer.toUpperCase().includes(Slook)){
                         const row = document.createElement("tr");
                         row.dataset.index = index; // Store array index on the row
                         row.innerHTML = `
@@ -145,13 +222,15 @@ function filesaveObj(){
                                 document.getElementById("CContact").value = data1.Contact;
                                 document.getElementById("CDeliver").value = data1.Deliver; 
                                 document.getElementById("CTerms").value = data1.Terms; 
-                               CreateClient1()                                    
+                               CreateClient1(false)                                    
                             });
                         tableBody2.appendChild(row);     
                     }
-              })    
-    } 
-
+        })    
+    } else{
+        alert("No Customer Record Found");
+    }
+}
 
 let GetCustomer, GetName,GetCode, GetAddress,GetContact, GetDeliver, GetTerms,GetNote, GetReceipt = ''; 
 let GetPrice;
@@ -235,10 +314,10 @@ function ViewChooseCustomer(Slook){
     document.querySelector(".Client0").style.display="none"
     const CustomerUser = JSON.parse(localStorage.getItem("Client"));
     const tableBody2 = document.querySelector("#CustomerTable3 tbody");
-    CustomerUser.sort((a,b) => a.Customer.localeCompare(b.Customer));
-    tableBody2.innerHTML = "";
-    // console.log("tempmem  ",  tempmem[0].data.length);
-      CustomerUser.forEach((data1, index) => {             
+    if(CustomerUser !== null){
+        CustomerUser.sort((a,b) => a.Customer.localeCompare(b.Customer));
+        tableBody2.innerHTML = "";
+        CustomerUser.forEach((data1, index) => {             
             if(data1.Customer.toUpperCase().includes(Slook)){
                         const row = document.createElement("tr");
                         row.dataset.index = index; // Store array index on the row
@@ -306,7 +385,9 @@ function ViewChooseCustomer(Slook){
                         tableBody2.appendChild(row);     
                     }
               })
-        
+        }else{
+            alert("No Customer Transaction Record Found Add Customer First");
+        }
     }
     
     function InvoiceExit(){
@@ -413,6 +494,7 @@ function DeleteEditOrder(){
 }
 function EditQtyBack(){    
     document.getElementById("QtyEdit").style.display="none";
+    viewCustomerOrder();
 }
 function ExitCustomerOrder(){
     document.querySelector(".CustomerOrderTable1").style.display = "none";
@@ -531,7 +613,12 @@ function PrintCustomerOrder(){
     if(MyOrder[0].ListItem.length!==0){
         document.querySelector(".CustomerOrderTable1").style.display = "none";
         document.getElementById("PrintArea").style.display="block";
-        document.getElementById("PntTransactionHead").innerText = MyOrder[0].Receipt;
+        if(Transaction === 'Invoice'){
+            document.getElementById("PntTransactionHead").innerText =  MyOrder[0].Receipt;
+        }else{
+            document.getElementById("PntTransactionHead").innerText = "Pull Out";            
+        }
+        // document.getElementById("PntTransactionHead").innerText = MyOrder[0].Receipt;
         document.getElementById("PntTransaction").innerText = "No.  "+  MyOrder[0].invoice;
         document.getElementById("PAddress").innerText= "Address : "+ toTitleCase(MyOrder[0].Address);
         document.getElementById("PDate").innerText= "Date : "+ new Date(MyOrder[0].date).toDateString();

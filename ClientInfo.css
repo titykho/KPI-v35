@@ -54,7 +54,7 @@
 
 .CustomerTable1-2, .TransactionTable1-2{
     padding: 5px 10px; 
-    margin: 5px 20px; 
+    margin: 5px 10px; 
     cursor: pointer; 
     background-color: aliceblue;
     border-radius: 10px;
@@ -62,7 +62,7 @@
 }
 .CustomerTable1-2-1, .TransactionTable1-2-1{
     padding: 0px 0px; 
-    margin: 5px 20px; 
+    margin: 5px 10px; 
     cursor: pointer; 
     background-color: aliceblue;
     font-size: 8px;
@@ -271,7 +271,7 @@ z-index: 999;
         justify-content:space-between;
         align-items: center;
         padding: 3px 5px;
-        padding-left: 5px;
+        /* padding-left: 5px; */
         font-size:  clamp(8px, 8px + 1vw, 1rem);
         overflow: hidden;
     }
@@ -313,8 +313,8 @@ z-index: 999;
     background: transparent; 
 }
 .CustomerOrderTable1-2{
-    padding: 5px 10px; 
-    margin: 5px 20px; 
+    padding: 5px 5px; 
+    margin: 5px 1%; 
     cursor: pointer; 
     /* margin-left: auto; */
     background-color: aliceblue;
@@ -338,7 +338,7 @@ z-index: 999;
 }
 
 .CustomerOrderTable1-2-1{
-    margin-left: 5%;
+    margin-left: 1%;
     background-color: transparent;
     color : rgb(4, 4, 4);
     width: 30vw;
@@ -354,7 +354,7 @@ z-index: 999;
     flex-direction: row;
     background-color: #7af218;
     display:flex;
-    justify-content:space-around;
+    justify-content:space-between;
     align-items: center;
     font-size: clamp(8px, 10px + 1vw, 1.5rem);
 }
