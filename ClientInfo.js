@@ -574,7 +574,7 @@ function AddMyOrder(check){
 
 function saveCustomerOrder(ch){
     const vcust = document.getElementById("ChoosePickCustomer").innerText;
-    console.log(" Save databaste  ",MyOrder)
+    // console.log(" Save databaste  ",MyOrder)
     if(MyOrder.length===0)
         alert (" no record")
     // console.log("databaste item list  ",MyOrder[0])
@@ -609,7 +609,7 @@ function saveCustomerOrder(ch){
 }
 
 function PrintCustomerOrder(){
-    console.log("SAve master ", MyOrder)
+    // console.log("SAve master ", MyOrder)
     if(MyOrder[0].ListItem.length!==0){
         document.querySelector(".CustomerOrderTable1").style.display = "none";
         document.getElementById("PrintArea").style.display="block";
@@ -636,14 +636,13 @@ function PrintCustomerOrder(){
 function  printorder(){
     const tableBodyx = document.querySelector('#Print-table-body');
     tablerow = ''; 
-
-           tablerow +=`<div class="HeadOne">
+           tablerow +=` <div class="HeadOne">
                         <div class="Ddet" style="width:25vw;">Partno</div>
                         <div class="Ddet" style="width:15vw;">Brand</div>
-                        <div class="Ddet" style="width:12vw;text-align:right">Price</div>
-                        <div class="Ddet" style="width:5vw;text-align:center">Qty</div>
-                        <div class="Ddet" style="width:4vw;text-align:center">Disc1</div>
-                        <div class="Ddet" style="width:12vw; text-align:right">Amount</div>
+                        <div class="Ddet" style="width:12vw;text-align:right;Font-weight:800;">Price</div>
+                        <div class="Ddet" style="width:5vw;text-align:center;Font-weight:800;">Qty</div>
+                        <div class="Ddet" style="width:4vw;text-align:center;Font-weight:800;">Disc1</div>
+                        <div class="Ddet" style="width:12vw; text-align:right;Font-weight:800;">Amount</div>
                     </div>`     
     MyOrder[0].ListItem.forEach(row => {
         let xprice = row.Price.toFixed(2);
@@ -667,10 +666,10 @@ function  printorder(){
                 <div class="HeadOne">
                     <div class="Ddet" style="width:25vw;">${row.Partno}</div>
                     <div class="Ddet" style="width:15vw;">${row.Brand}</div>
-                    <div class="Ddet" style="width:12vw;text-align:right">${con_price(Number(xprice))}</div>
-                    <div class="Ddet" style="width:5vw;text-align:center">${row.Qty}</div>
-                    <div class="Ddet" style="width:4vw;text-align:center">${xdisc}</div>
-                    <div class="Ddet" style="width:12vw;text-align:right">${con_price(Number(xamt))}</div>
+                    <div class="Ddet" style="width:12vw;text-align:right;Font-weight:800;">${con_price(Number(xprice))}</div>
+                    <div class="Ddet" style="width:5vw;text-align:center;Font-weight:800;">${row.Qty}</div>
+                    <div class="Ddet" style="width:4vw;text-align:center;Font-weight:800;">${xdisc}</div>
+                    <div class="Ddet" style="width:12vw;text-align:right;Font-weight:800;">${con_price(Number(xamt))}</div>
                 </div>  
                 <div >
                     <div class="PBdesc">${row.Desrip}</div>
@@ -679,7 +678,7 @@ function  printorder(){
         `;
       tableBodyx.innerHTML = tablerow;
     });
-        tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>`
+        tablerow +=`<div class="Ddet" style="padding-right:1.5vw; text-align:right; background-color:white;;Font-weight:800;"> Total Amount :  ${con_price(MyOrder[0].Amount)} </div>`
         tableBodyx.innerHTML = tablerow;
      if(MyOrder[0].Note.length !== 0){   
         tablerow +=` <div style="background-color:white;margin:0;border:1px solid white; font-size: clamp(8px, .8em + 1vw, 1.5rem);"> Note : ${MyOrder[0].Note} </div>`;
@@ -786,9 +785,9 @@ function PrintAreaBack(){
 function PrevPrice(){
     let MyPreviousPrice=[];
     let partno = document.getElementById('Dis-part1').innerText;  
-    console.log("Previous Price",partno +' <===', MyPreviousPrice )
+    // console.log("Previous Price",partno +' <===', MyPreviousPrice )
     const PrevRecord = JSON.parse(localStorage.getItem(Transaction));
-    console.log("prev record  " , PrevRecord)
+    // console.log("prev record  " , PrevRecord)
      PrevRecord.forEach((customer,idx1)=> {
         if(customer.Code === MyOrder[0].Code){
             PrevRecord[idx1].ListItem.forEach((xpart, idx2) =>{

@@ -390,7 +390,11 @@ z-index: 999;
     padding: 1% 2%; margin: 0;
     background-color: white; border: 1px solid white ;
 }
+#PntTransactionHead{
+    margin-top: 5dvh;
 
+    background-color: rgb(204, 203, 203) ; border: 1px solid rgb(215, 214, 214) ;
+}
 #PrintAreaBack{
     position: absolute;
     bottom: 0;
@@ -443,4 +447,8 @@ input[type="number"] {
     top: 0; left: 0; width: 100dvw; height: 100dvh;
     background-color: rgba(213, 214, 212, 0.532);
     z-index: 701;   
+}
+#listBlue{
+    color: blue;
+    font-weight: 700;
 }
