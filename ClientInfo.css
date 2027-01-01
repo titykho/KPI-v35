@@ -224,10 +224,11 @@ z-index: 999;
 }
 .CustomerOrder3{
     padding: 5px 5px;
+    /* padding-left: 10px; */
     background: rgb(0, 0, 0);
     border-radius: 50%;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
 }  
 .CustomerOrder4, .CustomerOrder4-1{
@@ -269,7 +270,7 @@ z-index: 999;
         width: 100%;
         justify-content:space-between;
         align-items: center;
-        padding: 3px 0px;
+        padding: 3px 5px;
         padding-left: 5px;
         font-size:  clamp(8px, 8px + 1vw, 1rem);
         overflow: hidden;
