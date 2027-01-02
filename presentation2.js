@@ -322,7 +322,7 @@ document.querySelector(".image").style.display = "flex";
                         // row.dataset.index = index;  
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -415,7 +415,7 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index; 
                         row.style.borderColor=`${data1.active ? "black":"red"}`;
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
@@ -503,7 +503,7 @@ document.querySelector(".image").style.display = "flex";
                         row.dataset.index = index;
                         row.style.borderColor=`${data1.active ? "black":"red"}`; 
                         row.style.borderColor=`${data1.deletion ? "orange" : `${data1.active ? "black":"red"}`}`;
-                        row.innerHTML = `<img src=${data1.photo}&sz=s150>
+                        row.innerHTML = `<img src=${data1.photo}&sz=s200>
                         <p><span style="color:black; font-weight:bold;font-size:1.3em; background-color:white">${data1.partno} </span>
                         <br>BRAND: ${data1.brand} <br> <span style="color:blue; font-weight:bold; background-color:white">PRICE: ${formatted} </span> <br>  ${data1.desrip} </p> `
 
