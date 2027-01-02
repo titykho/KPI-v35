@@ -413,11 +413,14 @@ li{
     font-size: 2.5dvw;
     font-weight: 500 ;
 }
-#p4,#p6{
+#p4{
     font-size: 2.6dvw;
     font-weight: 500 ;
 }
-
+#p6{
+    font-size: 2.6dvw;
+    font-weight: 700 ;
+}
 #p5, #p51{
     font-size: 2.8dvw;
     font-weight: 400 ;

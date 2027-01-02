@@ -844,10 +844,12 @@ function PrevPrice(){
                                 document.querySelector(".PrevRecord0").style.display="none";                 
                             });
                         tableBody2.appendChild(row);     
-                    // }
+                                          // }
               })   
-
-
 // ************************
     }
 } 
+
+function bookingSalesReport(){
+    alert(" Soon.....")
+}

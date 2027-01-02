@@ -351,7 +351,7 @@ document.querySelector(".image").style.display = "flex";
                                                 document.getElementById("p6").style.display = "none";
                                             else {
                                                 document.getElementById("p6").style.display = "block";
-                                                document.getElementById("p6").style.color = "blue";
+                                                document.getElementById("p6").style.color = "red";
                                             }
                                          
                                                                                
@@ -446,7 +446,7 @@ document.querySelector(".image").style.display = "flex";
                                                 document.getElementById("p6").style.display = "none"
                                             else {
                                                 document.getElementById("p6").style.display = "block";
-                                                document.getElementById("p6").style.color = "blue";
+                                                document.getElementById("p6").style.color = "red";
                                             }
                                          });
                         myimage.appendChild(row);   
@@ -532,7 +532,7 @@ document.querySelector(".image").style.display = "flex";
                                                 document.getElementById("p6").style.display = "none"
                                             else {
                                                 document.getElementById("p6").style.display = "block";
-                                                document.getElementById("p6").style.color = "blue";
+                                                document.getElementById("p6").style.color = "red";
                                             }                                                                                                                  
                                 })
                        myimage.appendChild(row);     
