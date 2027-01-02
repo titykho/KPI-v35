@@ -451,4 +451,14 @@ input[type="number"] {
 #listBlue{
     color: blue;
     font-weight: 700;
-}
+    /* padding: 10px 0px; */
+} 
+#listColor{
+    color: rgb(6, 6, 6);
+    font-weight: 800;
+    background-color: transparent;
+} 
+#listCol{
+    color: rgb(6, 6, 6);
+    font-weight: 800;
+} 

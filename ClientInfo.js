@@ -2,6 +2,7 @@
 let Transaction='';
 function CreateClient(){
     // alert("hello");
+    Transaction='';
     document.querySelector(".Client0").style.display="block"
     document.querySelector("#ClientDelete").style.display="none"
 }
@@ -185,13 +186,17 @@ function filesaveObj1(){
 
   const inputField = document.getElementById("CSearch");
     inputField.addEventListener("input", (event) => {
-      // display.textContent = event.target.value;
-      // console.log(" input  ", event.target.value)
-      ViewCustomer(event.target.value)
+        if(Transaction === 'Invoice' || Transaction === 'PullOut'){
+            ViewChooseCustomer(event.target.value)
+        }else{
+            ViewCustomer(event.target.value)
+        }
   });
 
    function ViewCustomer(Slook){ 
+
     document.querySelector(".CustomerTable1").style.display="block";
+
     document.querySelector(".Client0").style.display="none"
     const CustomerUser = JSON.parse(localStorage.getItem("Client"));
     const tableBody2 = document.querySelector("#CustomerTable3 tbody");
@@ -310,7 +315,9 @@ function TransBack1(){
 }    
 
 function ViewChooseCustomer(Slook){ 
+
     document.querySelector(".CustomerTable1").style.display="block";
+
     document.querySelector(".Client0").style.display="none"
     const CustomerUser = JSON.parse(localStorage.getItem("Client"));
     const tableBody2 = document.querySelector("#CustomerTable3 tbody");
@@ -332,28 +339,18 @@ function ViewChooseCustomer(Slook){
                         row.addEventListener("click", function() {
                                 // alert("customer  "+ data1.Code  )
                                 const btcode = data1.Code;
-                                // document.querySelector(".CustomerTable1").style.display="none";
                                 document.getElementById("ChoosePickCustomer").innerText = data1.Customer;
-                             
-                                // console.log("transction ",  Transaction);
-
                                 const DataInvoice = JSON.parse(localStorage.getItem(Transaction));
                                 if(DataInvoice === null) {
                                     alert("First Transaction ..."); 
                                     GetInvoice ="000001"; }
                                 else {
-                                    // console.log("database ",DataInvoice)
                                     const last = DataInvoice.length;
-                                    //  console.log("last order ",DataInvoice.at(-2)?.invoice);
-                                    // console.log("numer ",last)
                                     GetInvoice =last+1;
-                                    // console.log("last lastNumber "+GetInvoice)
                                 }
                                 document.getElementById("CustomerPO").innerHTML= Transaction+" : "+GetInvoice;
                                 GetCustomer = data1.Customer;
                                 GetName = data1.Name;
-                                // GetCode = data1.Code;
-                                // document.getElementById("CCode").value = data1.Code;
                                 GetAddress = data1.Address;
                                 GetContact = data1.Contact;
                                 GetDeliver = data1.Deliver; 
@@ -456,13 +453,14 @@ function viewCustomerOrder(){
                             document.getElementById('EditAmt').value = data1.Amt;
                             // document.querySelector(".CustomerOrder2").style.display = "block";
                             document.querySelector(".CustomerOrderTable1").style.display = "none";
-                            document.getElementById("QtyEdit").style.display="block";                                   
+                            // document.getElementById("QtyEdit").style.display="block";                                   
                             });
                         tableBody2.appendChild(row);     
                     // }
               }) 
     } // end else              
 }  //end viewCustomerOrder  
+
 
 function SaveEditOrder(){   
     const idx = document.getElementById('Myidx').value;
@@ -852,4 +850,4 @@ function PrevPrice(){
 
 // ************************
     }
-}
+} 

@@ -82,11 +82,11 @@
             <div id="PrintAreaBack1" onclick="PrintAreaBack()">Back</div>
         </div>
     </div>
-
+ 
     <div class ="p-box-m">
             <div class="navbar-1">
                 <div class="nav-input">
-                    <input type="text" class="nav-input2" id="mysearch" placeholder="Search Part No" oninput="this.value = this.value.toUpperCase()">     
+                    <input type="text" class="nav-input2"  value="" id="mysearch" placeholder="Search Part No" oninput="this.value = this.value.toUpperCase()">     
                     <button class = "btnx">
                         <i class="fa-solid fa-magnifying-glass" onclick ="saveclick()" ></i>
                     </button>   
@@ -98,10 +98,10 @@
                         <img src="./transaction.png" style ="width:30px; height:25px; border-radius:5px;background-color: transparent;">
                         <div id="trans-list1" style="display: none;">
                             <ul id="trans-list2">
-                                <li onclick="CreateClient()">Create Customer</li>
-                                <li onclick="Order('SO')">Create Order</li>
+                                <li id="listCol" onclick="CreateClient()">Create Customer</li>
+                                <li id="listColor" onclick="Order('SO')">Create Order</li>
                                 <li id="listBlue" onclick="ViewTransaction('SO')">--- View Order</li>
-                                <li onclick="Order('PO')">Create Pull Out</li>
+                                <li id="listColor" onclick="Order('PO')">Create Pull Out</li>
                                 <li id="listBlue" onclick="ViewTransaction('PO')"> --- View Pull Out</li>
                                 <li onclick="WarningMessage()">Temporay delete</li>
                             </ul>
@@ -251,7 +251,7 @@
                     <div class="CustomerTable1" style="display: none;" >
                             <div class ="CustomerTable1-1">
                                 <div class ="CustomerTable1-2-1">
-                                    <input type="text" id="CSearch" style="border: none; padding:5px; font-size: clamp(8px, 10px + 1vw, 1.5rem);" placeholder="Search Customer" oninput="this.value = this.value.toUpperCase()">
+                                    <input type="text" id="CSearch" value="" style="border: none; padding:5px; font-size: clamp(8px, 10px + 1vw, 1.5rem);" placeholder="Search Customer" oninput="this.value = this.value.toUpperCase()">
                                 </div>
                                 <div class ="CustomerTable1-2" onclick="ClientBack1()" > Back</div>
                             </div>                       
@@ -341,9 +341,9 @@
                             <img id="photoimg">
                            <div id ="myplus" onclick="AddOrder2()" style="display: none;"> <h5 style="border-radius: 50%;">+</h5> </div>   
                         </div>
-                        <div class="detailItems">
-                            <p id="p0"></p> 
+                        <div class="detailItems">                
                             <p id="p1"></p>
+                            <p id="p0"></p> 
                             <p id="p2"></p>
                             <p id="p3"></p>
                             <p id="p4"></p>

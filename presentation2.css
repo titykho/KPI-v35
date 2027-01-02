@@ -123,6 +123,7 @@ body{
 
  #trans-list2{
     position:absolute;
+    /* padding: 5px 0; */
     top: 6.5dvh; 
     right: 30%;
     width:max-contents;
@@ -138,6 +139,8 @@ body{
     box-shadow: 0 0 15px rgba(57, 122, 252, 0.925);
     z-index: 1000;
  }
+
+
 #ListMonthArrival{
     position:absolute;
     top: 6.5dvh; 
@@ -394,7 +397,12 @@ li{
     color:blue; 
     font-weight:800;
 }
-#p2, #p1, #p0{
+
+#p1{
+    font-weight: 600 ;
+    font-size: 3.5dvw; color: blue;
+}
+#p2,  #p0{
     font-weight: 600 ;
     font-size: 3dvw;
 }

@@ -517,9 +517,9 @@ document.querySelector(".image").style.display = "flex";
                                           document.getElementById('Dis-part1').innerText = data1.partno
                                           document.getElementById('customAlert').style.display = 'block';
                                           document.getElementById("photoimg").src = data1.photo+'&sz=s400';
-                                          document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;                                          
+                                          document.getElementById('p1').innerText= `PART NO : ${data1.partno}`;                                                                                   
                                           document.getElementById('p0').innerText= `BRAND : ${data1.brand}`;
-                                          document.getElementById('p2').innerText= `PRICE : ${xprice},     SRP : ${nsrp}`;
+                                          document.getElementById('p2').innerText= `PRICE : ${xprice},     SRP : ${nsrp}`; 
                                           document.getElementById('p3').innerText= `DESCRIPTION : ${description}`; 
                                           document.getElementById('p4').innerText= `CATEGORY : ${data1.category}`; 
                                           document.getElementById("p5").innerText =`AVAILABLE : ${data1.active ? "YES":"NO"}`;   
